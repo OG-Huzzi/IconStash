@@ -278,8 +278,8 @@ for (const item of deliverables) {
     assert(faq && faq.mainEntity.length >= 8 && faq.mainEntity.every(q => q.acceptedAnswer && q.acceptedAnswer.text.trim().length > 20), `FAQPage has ${faq ? faq.mainEntity.length : 0} valid answers`);
   }
 
-  assert(content.includes('html[data-theme="light"] pre code') && content.includes('html[data-theme="light"] a { color: #4D6300; }') && content.includes('html[data-theme="light"] .data-table th'), 'WCAG 2.2 AA light theme CSS rules present');
-  assert(content.includes('html body { overflow-y: auto; overflow-x: hidden;'), 'High-specificity app.css overflow protection present');
+  assert(content.includes('html[data-theme="light"] pre code') && content.includes('html[data-theme="light"] a { color: #4D6300; }') && content.includes('html[data-theme="light"] .data-table th') && content.includes('html[data-theme="light"] .sidebar-title') && content.includes('html[data-theme="light"] .footer-brand'), 'WCAG 2.2 AA light theme CSS rules present');
+  assert(content.includes('html body { overflow-y: auto; overflow-x: hidden;') && content.includes('html body .preview-stage-container > svg'), 'High-specificity app.css overflow and nested SVG protection present');
 
   const wordOut = execSync(`python scripts/check_words.py "${item.path}"`, { encoding: 'utf8' });
   const pureWordsMatch = wordOut.match(/Pure Prose Words[^:]*:\s*(\d+)/);

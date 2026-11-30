@@ -188,7 +188,7 @@
     html body a { color: #C1DD2D; text-decoration: none; transition: color 150ms ease; }
     html body a:hover { color: #D2ED3E; }
     ::selection { background: rgba(193,221,45,0.25); color: #fff; }
-    html body svg { max-width: 100%; display: inline-block; vertical-align: middle; width: auto; height: auto; stroke: initial; fill: initial; stroke-width: initial; stroke-linecap: initial; stroke-linejoin: initial; }
+    html body svg:not(.nested-preview-svg) { max-width: 100%; display: inline-block; vertical-align: middle; width: auto; height: auto; stroke: initial; fill: initial; stroke-width: initial; stroke-linecap: initial; stroke-linejoin: initial; }
 
     .site-header { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1F1F1F; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
     .site-header .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #F2F2F2; flex-shrink: 0; white-space: nowrap; }
@@ -206,7 +206,7 @@
     .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; margin-bottom: 24px; flex-wrap: wrap; }
     html body .breadcrumb a { color: #999; }
     html body .breadcrumb a:hover { color: #C1DD2D; }
-    .breadcrumb .sep { color: #444; }
+    .breadcrumb .sep { color: #8A8A8A; }
     .breadcrumb .current { color: #C1DD2D; font-weight: 500; }
 
     .article-hero { margin-bottom: 40px; border-bottom: 1px solid #1F1F1F; padding-bottom: 32px; }
@@ -281,8 +281,8 @@
     html body button.secondary-btn:hover { border-color: #C1DD2D; color: #C1DD2D; }
 
     .preview-stage-container { background: #0D0D0D; border: 1px solid #222; border-radius: 8px; padding: 16px; display: flex; justify-content: center; align-items: center; position: relative; min-height: 440px; user-select: none; touch-action: none; margin-top: 12px; }
-    html body .preview-stage-container svg { width: 100%; max-width: 760px; height: auto; display: block; touch-action: none; cursor: grab; }
-    html body .preview-stage-container svg:active { cursor: grabbing; }
+    html body .preview-stage-container > svg { width: 100%; max-width: 760px; height: auto; display: block; touch-action: none; cursor: grab; }
+    html body .preview-stage-container > svg:active { cursor: grabbing; }
 
     .stats-readout-box { background: #161616; border: 1px solid #262626; border-radius: 8px; padding: 14px 18px; margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
     .stat-item { display: flex; flex-direction: column; }
@@ -321,6 +321,9 @@
     .faq-answer { padding: 0 22px 18px; font-size: 15px; color: #B8B8B8; line-height: 1.7; }
 
     .site-footer { background: #0A0A0A; border-top: 1px solid #1C1C1C; padding: 48px 24px; text-align: center; font-size: 14px; color: #8A8A8A; margin-top: 80px; }
+    .footer-brand { font-weight: 800; font-size: 16px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .footer-desc { font-size: 13.5px; color: #A3A3A3; line-height: 1.6; }
+    .footer-nav-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #A3A3A3; margin-bottom: 12px; }
     html body .site-footer a { color: #A0A0A0; }
     html body .site-footer a:hover { color: #C1DD2D; }
 
@@ -328,9 +331,14 @@
     html[data-theme="light"] body { background: #FAFAFA; color: #171717; }
     html[data-theme="light"] .site-header { background: rgba(250,250,250,0.88); border-bottom-color: #E5E5E5; }
     html[data-theme="light"] .site-header .logo { color: #171717; }
+    html[data-theme="light"] .theme-toggle-btn { background: #F4F4F5; border-color: #D4D4D8; color: #3F3F46; }
+    html[data-theme="light"] .theme-toggle-btn:hover { color: #0A0A0A; border-color: #A1A1AA; }
     html[data-theme="light"] body .site-header nav a { color: #525252; }
     html[data-theme="light"] body .site-header nav a:hover { color: #0A0A0A; }
+    html[data-theme="light"] .article-hero { border-bottom-color: #E5E5E5; }
     html[data-theme="light"] body .article-hero h1 { color: #0A0A0A; }
+    html[data-theme="light"] .article-meta { color: #52525B; }
+    html[data-theme="light"] .article-figure figcaption { color: #52525B; }
     html[data-theme="light"] body .article-main h2 { color: #0A0A0A; border-top-color: #E5E5E5; }
     html[data-theme="light"] body .article-main h3 { color: #171717; }
     html[data-theme="light"] body .article-main h4 { color: #262626; }
@@ -349,13 +357,16 @@
     html[data-theme="light"] .breadcrumb a { color: #4D6300; }
     html[data-theme="light"] .breadcrumb a:hover { color: #364600; }
     html[data-theme="light"] .breadcrumb .current { color: #171717; }
-    html[data-theme="light"] .breadcrumb .sep { color: #A1A1AA; }
+    html[data-theme="light"] .breadcrumb .sep { color: #71717A; }
+    html[data-theme="light"] .sidebar-title { color: #4D6300; }
     html[data-theme="light"] .toc-nav a { color: #3F3F46; }
     html[data-theme="light"] .toc-nav a:hover { color: #4D6300; }
     html[data-theme="light"] .site-footer a { color: #4D6300; }
     html[data-theme="light"] .site-footer a:hover { color: #364600; }
     html[data-theme="light"] .article-hero .tag { background: #E4E4E7; color: #4D6300; border-color: #D4D4D8; }
     html[data-theme="light"] .site-footer { background: #FAFAFA; border-top-color: #E5E5E5; color: #52525B; }
+    html[data-theme="light"] .footer-brand { color: #18181B; }
+    html[data-theme="light"] .footer-desc, html[data-theme="light"] .footer-nav-title { color: #52525B; }
     html[data-theme="light"] .sidebar-card { background: #F4F4F5; border-color: #E4E4E7; }
     html[data-theme="light"] .cta-sidebar-box { background: #ECFDF5; border-color: #A7F3D0; }
     html[data-theme="light"] .cta-sidebar-box .cta-title { color: #064E3B; }
@@ -371,6 +382,7 @@
     html[data-theme="light"] body .control-select, html[data-theme="light"] body .control-input { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
     html[data-theme="light"] body button.secondary-btn { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
     html[data-theme="light"] .stats-readout-box { background: #FFFFFF; border-color: #E4E4E7; }
+    html[data-theme="light"] .stat-label { color: #52525B; }
     html[data-theme="light"] .stat-val { color: #18181B; }
     html[data-theme="light"] .stat-val.highlight { color: #4D6300; }
     html[data-theme="light"] .stat-val.danger { color: #B91C1C; }
@@ -384,6 +396,7 @@
     html[data-theme="light"] .warning-box { background: #FEF2F2; border-color: #FECACA; border-left-color: #DC2626; }
     html[data-theme="light"] .warning-box .warning-title { color: #991B1B; }
     html[data-theme="light"] body .article-main .warning-box p { color: #7F1D1D; }
+    html[data-theme="light"] .faq-section { border-top-color: #E5E5E5; }
     html[data-theme="light"] .faq-item { background: #F4F4F5; border-color: #E4E4E7; }
     html[data-theme="light"] .faq-question { color: #18181B; }
     html[data-theme="light"] .faq-answer { color: #3F3F46; }
@@ -423,9 +436,9 @@
   <main class="page-container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">IconStash</a>
-      <span class="sep">/</span>
+      <span class="sep" aria-hidden="true">/</span>
       <a href="/articles/">Articles</a>
-      <span class="sep">/</span>
+      <span class="sep" aria-hidden="true">/</span>
       <span class="current">App Icon Sizes &amp; Adaptive Icons Guide</span>
     </nav>
 
@@ -699,7 +712,7 @@
                 <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Full-Bleed Backdrop</text>
                 <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
                 <text x="98" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Single Source of Truth</text>
-                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Zero Pixel Resampling</text>
+                <text x="98" y="228" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Zero Pixel Resampling</text>
               </g>
 
               <line x1="220" y1="160" x2="250" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
@@ -714,7 +727,7 @@
                 <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Dark &amp; Tinted Alpha</text>
                 <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#38BDF8" stroke-width="0.6"></rect>
                 <text x="98" y="200" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">No Alpha on Light Icon</text>
-                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">AppIcon.appiconset</text>
+                <text x="98" y="228" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">AppIcon.appiconset</text>
               </g>
 
               <line x1="454" y1="160" x2="484" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
@@ -729,7 +742,7 @@
                 <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">432px xxxhdpi Master</text>
                 <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#A855F7" stroke-width="0.6"></rect>
                 <text x="98" y="200" fill="#A855F7" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Material You Tinted</text>
-                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Circle / Squircle / Drop</text>
+                <text x="98" y="228" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Circle / Squircle / Drop</text>
               </g>
 
               <line x1="688" y1="160" x2="718" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
@@ -744,7 +757,7 @@
                 <text x="105" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">10% Full-Bleed Margin</text>
                 <rect x="18" y="182" width="174" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
                 <text x="105" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Lighthouse 100/100</text>
-                <text x="105" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">manifest.json Ready</text>
+                <text x="105" y="228" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">manifest.json Ready</text>
               </g>
             </svg>
             <figcaption>Figure 2: Unified vector-to-platform export workflow aligning iOS 1024px, Android 108dp/66dp adaptive layers, and PWA 80% maskable safe zones.</figcaption>
@@ -1187,14 +1200,14 @@ for (const size of [192, 512]) {
   <footer class="site-footer">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left; margin-bottom: 32px;">
       <div style="flex: 1 1 260px;">
-        <div style="font-weight: 800; font-size: 16px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+        <div class="footer-brand">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1DD2D" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           IconStash
         </div>
-        <p style="font-size: 13.5px; color: #8A8A8A; line-height: 1.6;">Open-source SVG icon search engine and developer graphics engineering resource covering 28 libraries and 134,701 vector icons.</p>
+        <p class="footer-desc">Open-source SVG icon search engine and developer graphics engineering resource covering 28 libraries and 134,701 vector icons.</p>
       </div>
       <div>
-        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #A0A0A0; margin-bottom: 12px;">Navigation</div>
+        <div class="footer-nav-title">Navigation</div>
         <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
           <a href="/articles/">Articles &amp; Guides</a>
           <a href="/stats/">Icon Statistics</a>
