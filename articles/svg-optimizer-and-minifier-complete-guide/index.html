@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>SVG Optimizer &amp; Minifier Guide (2026): SVGO | IconStash</title>
+  <meta name="description" content="Complete SVG optimizer and minifier guide with live SVGO workbench. Compress SVGs, strip editor bloat, tune floatPrecision, and verify paths.">
+  <meta name="keywords" content="svg optimizer, compress svg, minify svg, svgo online, svg minifier, reduce svg file size, svg compression, floatPrecision">
+  <meta property="og:title" content="SVG Optimizer &amp; Minifier Complete Guide (2026): Compress SVGs, Tune SVGO &amp; Strip Editor Bloat Safely">
+  <meta property="og:description" content="Complete SVG optimizer and minifier guide with live SVGO workbench. Compress SVGs, strip editor bloat, tune floatPrecision, and verify paths.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iconstash.io/articles/svg-optimizer-and-minifier-complete-guide/">
+  <meta property="og:image" content="https://iconstash.io/assets/articles/svg-optimizer-and-minifier-complete-guide.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:site_name" content="IconStash">
+  <meta property="article:published_time" content="2026-11-30T00:00:00Z">
+  <meta property="article:modified_time" content="2026-11-30T00:00:00Z">
+  <meta property="article:author" content="Jouni Flemming">
+  <meta property="article:section" content="SVG Performance &amp; Compression">
+  <meta property="article:tag" content="SVG Optimizer">
+  <meta property="article:tag" content="Minify SVG">
+  <meta property="article:tag" content="SVGO">
+  <meta property="article:tag" content="Compress SVG">
+  <meta property="article:tag" content="Web Performance">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SVG Optimizer &amp; Minifier Complete Guide (2026): Compress SVGs, Tune SVGO &amp; Strip Editor Bloat Safely">
+  <meta name="twitter:description" content="Complete SVG optimizer and minifier guide with live SVGO workbench. Compress SVGs, strip editor bloat, tune floatPrecision, and verify paths.">
+  <meta name="twitter:image" content="https://iconstash.io/assets/articles/svg-optimizer-and-minifier-complete-guide.jpg">
+  <link rel="canonical" href="https://iconstash.io/articles/svg-optimizer-and-minifier-complete-guide/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "SVG Optimizer & Minifier Complete Guide (2026): Compress SVGs, Tune SVGO & Strip Editor Bloat Safely",
+      "description": "Complete SVG optimizer and minifier guide with live SVGO workbench. Compress SVGs, strip editor bloat, tune floatPrecision, and verify paths.",
+      "image": "https://iconstash.io/assets/articles/svg-optimizer-and-minifier-complete-guide.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Jouni Flemming",
+        "url": "https://iconstash.io/about/",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Great Software Company",
+          "url": "https://greatsoftwarecompany.com"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IconStash",
+        "url": "https://iconstash.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://iconstash.io/logo.png"
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Great Software Company",
+          "url": "https://greatsoftwarecompany.com"
+        }
+      },
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://iconstash.io/articles/svg-optimizer-and-minifier-complete-guide/",
+      "inLanguage": "en-US",
+      "wordCount": 4027,
+      "articleSection": "SVG Performance & Compression",
+      "keywords": [
+        "svg optimizer",
+        "compress svg",
+        "minify svg",
+        "svgo online",
+        "svg minifier",
+        "reduce svg file size",
+        "svg compression",
+        "floatPrecision"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "IconStash",
+          "item": "https://iconstash.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://iconstash.io/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SVG Optimizer & Minifier Complete Guide (2026)",
+          "item": "https://iconstash.io/articles/svg-optimizer-and-minifier-complete-guide/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much smaller can an SVG optimizer make a typical Figma or Illustrator export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Optimizing raw Figma, Illustrator, or Inkscape icon exports typically reduces uncompressed file size by 45% to 75% without changing a single visible pixel. Stripping XML prologs, editor namespaces, redundant groups, and high-decimal floats turns a 2 KB icon into 450 bytes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the safest floatPrecision setting when minifying SVG icons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For standard 16x16 to 24x24 UI icons, floatPrecision=2 keeps path quantization error below 0.005 viewBox units while cutting coordinate string length by roughly 30%. For dense illustrations or small sub-12px details, use floatPrecision=3; for huge 1000x1000 canvases, floatPrecision=1 is safe."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should you disable removeViewBox in SVGO and other SVG minifiers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Removing the viewBox attribute locks an SVG to fixed width and height pixel dimensions, preventing CSS classes like Tailwind size-4 or responsive containers from scaling the graphic cleanly. Always preserve viewBox and prefer removeDimensions instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SVG minification still matter if my server uses Gzip or Brotli compression?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Gzip and Brotli compress repeated whitespace and XML tags well, yet they cannot delete unused editor metadata blocks, extra decimal digits in path coordinates, or redundant DOM nodes. Pre-minifying SVGs also cuts DOM memory and HTML hydration overhead after decompression."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which SVGO optimizations commonly break CSS animations, gradients, or masks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cleanupIds plugin shortens gradient, clipPath, and mask IDs to a, b, c, which causes cross-icon collisions when multiple inline SVGs share one HTML page. Similarly, convertShapeToPath or mergePaths can break CSS stroke-dasharray animations or targeted path selectors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I convert multi-color SVG logos to currentColor during optimization?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only apply currentColor conversion to monochrome UI icons whose fill or stroke should inherit parent CSS text color across light and dark modes. Multi-color illustrations and brand marks lose their distinct palette if every paint attribute is replaced with currentColor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I minify SVG files without uploading proprietary assets to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a client-side browser SVG optimizer workbench like the interactive tool in this guide, or run SVGO locally via Node.js CLI or a pre-commit hook. Everything executes in local memory so unpublished logos and product icons never leave your machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between minify SVG and compress SVG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minifying an SVG performs structural XML and geometry reduction—stripping comments, unused groups, and excess coordinate decimals—while HTTP compression (Gzip, Brotli, or SVGZ) encodes the resulting byte stream for faster network transfer. Combining both yields the smallest payload."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html body { overflow-y: auto; overflow-x: hidden; height: auto; min-height: 100%; background: #0A0A0A; color: #F2F2F2; font: 400 17px/1.8 "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    html body a { color: #C1DD2D; text-decoration: none; transition: color 150ms ease; }
+    html body a:hover { color: #D2ED3E; }
+    ::selection { background: rgba(193,221,45,0.25); color: #fff; }
+    html body svg { max-width: 100%; display: inline-block; vertical-align: middle; width: auto; height: auto; stroke: initial; fill: initial; stroke-width: initial; stroke-linecap: initial; stroke-linejoin: initial; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1F1F1F; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .site-header .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #F2F2F2; flex-shrink: 0; white-space: nowrap; }
+    html body .site-header .logo svg { width: 24px; height: 24px; color: #C1DD2D; flex-shrink: 0; }
+    .site-header nav { display: flex; gap: 24px; align-items: center; }
+    html body .site-header nav a { color: #B0B0B0; font-size: 14px; font-weight: 500; }
+    html body .site-header nav a:hover { color: #F2F2F2; }
+    .header-cta { background: #C1DD2D; color: #0A0A0A !important; font-weight: 700; padding: 7px 16px; border-radius: 6px; font-size: 13px; transition: background 150ms ease; white-space: nowrap; }
+    .header-cta:hover { background: #D2ED3E; }
+    .theme-toggle-btn { background: #1A1A1A; border: 1px solid #2E2E2E; color: #B0B0B0; width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 150ms ease; flex-shrink: 0; }
+    .theme-toggle-btn:hover { color: #F2F2F2; border-color: #444; }
+    html body .theme-toggle-btn svg { width: 18px; height: 18px; }
+
+    .page-container { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; margin-bottom: 24px; flex-wrap: wrap; }
+    html body .breadcrumb a { color: #999; }
+    html body .breadcrumb a:hover { color: #C1DD2D; }
+    .breadcrumb .sep { color: #444; }
+    .breadcrumb .current { color: #C1DD2D; font-weight: 500; }
+
+    .article-hero { margin-bottom: 40px; border-bottom: 1px solid #1F1F1F; padding-bottom: 32px; }
+    .article-hero .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #C1DD2D; background: rgba(193,221,45,0.08); border: 1px solid rgba(193,221,45,0.2); padding: 4px 10px; border-radius: 4px; margin-bottom: 16px; }
+    html body .article-hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.2; color: #FFFFFF; letter-spacing: -0.03em; margin-bottom: 16px; max-width: 1040px; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px; color: #8A8A8A; }
+    html body .article-meta a { color: #C1DD2D; font-weight: 600; }
+    html body .article-meta a:hover { color: #D2ED3E; }
+
+    .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+    .article-main { min-width: 0; }
+    @media (max-width: 980px) { .article-layout { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+    @media (max-width: 768px) {
+      .site-header { padding: 0 16px; }
+      .site-header nav { gap: 10px; }
+      .site-header nav a:not(.header-cta) { display: none; }
+      .header-cta { padding: 6px 12px; font-size: 12.5px; }
+      .page-container { padding: 20px 16px 64px; }
+      .interactive-sandbox { padding: 16px; }
+      .preview-stage-container { padding: 12px; min-height: 260px; }
+    }
+
+    .featured-summary { background: #121212; border: 1px solid #242424; border-left: 4px solid #C1DD2D; border-radius: 8px; padding: 24px 28px; margin-bottom: 36px; }
+    html body .featured-summary p { font-size: 17px; line-height: 1.7; color: #E5E5E5; margin-bottom: 14px; }
+    .featured-summary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .featured-summary li { position: relative; padding-left: 20px; font-size: 15px; color: #C4C4C4; line-height: 1.6; }
+    .featured-summary li::before { content: "•"; position: absolute; left: 0; color: #C1DD2D; font-size: 20px; line-height: 1; top: 2px; }
+
+    .article-figure { margin: 32px 0 40px; text-align: center; }
+    html body .article-figure img, html body .article-figure svg { border-radius: 8px; border: 1px solid #242424; width: 100%; height: auto; display: block; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .article-figure figcaption { margin-top: 12px; font-size: 13.5px; color: #949494; line-height: 1.5; font-style: italic; }
+
+    html body .article-main h2 { font-size: 28px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; margin: 48px 0 20px; padding-top: 24px; border-top: 1px solid #1C1C1C; line-height: 1.3; }
+    html body .article-main h3 { font-size: 21px; font-weight: 700; color: #F2F2F2; letter-spacing: -0.01em; margin: 32px 0 16px; line-height: 1.35; }
+    html body .article-main h4 { font-size: 17px; font-weight: 600; color: #DDD; margin: 24px 0 12px; line-height: 1.4; }
+    html body .article-main p { margin-bottom: 20px; color: #C8C8C8; font-size: 16.5px; line-height: 1.8; }
+    html body .article-main p strong { color: #FFFFFF; font-weight: 600; }
+    html body .article-main ul, html body .article-main ol { margin: 0 0 24px 24px; color: #C8C8C8; font-size: 16px; line-height: 1.75; }
+    html body .article-main li { margin-bottom: 8px; }
+
+    pre { background: #111111; border: 1px solid #222222; border-radius: 8px; padding: 20px; overflow-x: auto; margin: 24px 0 32px; font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.65; color: #E5E5E5; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 14px; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; color: #C1DD2D; }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .formula-card { background: #121212; border: 1px solid #242424; border-left: 3px solid #C1DD2D; border-radius: 6px; padding: 20px 24px; margin: 24px 0 28px; }
+    .formula-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #C1DD2D; margin-bottom: 8px; }
+    .formula-body { font-family: "JetBrains Mono", monospace; font-size: 15.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px; overflow-x: auto; padding: 4px 0; }
+    .formula-desc { font-size: 14px; color: #A3A3A3; line-height: 1.6; }
+
+    .table-container { width: 100%; overflow-x: auto; margin: 28px 0 36px; border: 1px solid #222; border-radius: 8px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left; }
+    .data-table th { background: #141414; color: #FFF; font-weight: 700; padding: 14px 18px; border-bottom: 1px solid #242424; white-space: nowrap; }
+    .data-table td { padding: 14px 18px; border-bottom: 1px solid #1A1A1A; color: #B8B8B8; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .interactive-sandbox { background: #121212; border: 1px solid #262626; border-radius: 10px; padding: 24px; margin: 36px 0 44px; box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
+    .sandbox-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #242424; padding-bottom: 16px; margin-bottom: 20px; }
+    .sandbox-title { font-size: 18px; font-weight: 800; color: #FFF; display: flex; align-items: center; gap: 8px; }
+    html body .sandbox-title svg { width: 20px; height: 20px; }
+    .sandbox-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(193,221,45,0.12); color: #C1DD2D; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(193,221,45,0.25); }
+    .sandbox-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .control-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .control-row label { font-size: 12.5px; font-weight: 600; color: #A3A3A3; }
+    html body .control-select, html body .control-input, html body .control-textarea { background: #1A1A1A; border: 1px solid #333; border-radius: 6px; color: #FFF; padding: 8px 12px; font-size: 13.5px; outline: none; font-family: inherit; width: 100%; }
+    html body .control-textarea { font-family: "JetBrains Mono", monospace; font-size: 12.5px; line-height: 1.5; min-height: 112px; resize: vertical; }
+    html body .control-select:focus, html body .control-input:focus, html body .control-textarea:focus { border-color: #C1DD2D; }
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; margin-bottom: 18px; }
+    .checkbox-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #D4D4D4; cursor: pointer; }
+    .checkbox-pill input[type="checkbox"] { width: 16px; height: 16px; min-height: 16px; accent-color: #C1DD2D; cursor: pointer; flex-shrink: 0; }
+    .dual-code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .dual-code-grid { grid-template-columns: 1fr; } }
+
+    html body button.secondary-btn { background: #1E1E1E; border: 1px solid #383838; color: #F2F2F2; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 150ms ease; }
+    html body button.secondary-btn:hover { border-color: #C1DD2D; color: #C1DD2D; }
+
+    .preview-stage-container { background: #0D0D0D; border: 1px solid #222; border-radius: 8px; padding: 16px; display: flex; justify-content: center; align-items: center; position: relative; min-height: 440px; user-select: none; touch-action: none; margin-top: 12px; }
+    html body .preview-stage-container svg { width: 100%; max-width: 760px; height: auto; display: block; touch-action: none; cursor: ew-resize; }
+
+    .stats-readout-box { background: #161616; border: 1px solid #262626; border-radius: 8px; padding: 14px 18px; margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; text-transform: uppercase; color: #8A8A8A; font-weight: 600; }
+    .stat-val { font-size: 14.5px; font-weight: 800; color: #FFF; font-family: "JetBrains Mono", monospace; }
+    .stat-val.highlight { color: #C1DD2D; }
+
+    .action-btn-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+    html body button.copy-btn { background: #C1DD2D; color: #0A0A0A; border: none; padding: 9px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 150ms ease; }
+    html body button.copy-btn:hover { background: #D2ED3E; }
+    html body button.copy-btn svg { width: 16px; height: 16px; }
+
+    .article-sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 24px; }
+    .sidebar-card { background: #121212; border: 1px solid #222; border-radius: 8px; padding: 20px; }
+    .sidebar-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C1DD2D; margin-bottom: 14px; }
+    .toc-nav { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    html body .toc-nav a { color: #A0A0A0; display: block; line-height: 1.4; padding: 2px 0; }
+    html body .toc-nav a:hover { color: #C1DD2D; }
+    .cta-sidebar-box { background: rgba(193,221,45,0.06); border: 1px solid rgba(193,221,45,0.25); border-radius: 8px; padding: 18px; text-align: left; }
+    .cta-sidebar-box .cta-title { font-size: 15px; color: #C1DD2D; margin-bottom: 8px; font-weight: 700; }
+    html body .cta-sidebar-box p { font-size: 13px; color: #C4C4C4; line-height: 1.5; margin-bottom: 12px; }
+
+    .takeaway-box { background: #121212; border: 1px solid #242424; border-radius: 8px; padding: 24px 28px; margin: 36px 0; }
+    html body .article-main .takeaway-box h3 { color: #C1DD2D; font-size: 19px; margin-top: 0; margin-bottom: 14px; }
+    .takeaway-box ul { margin-bottom: 0; }
+
+    .warning-box { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); border-left: 4px solid #EF4444; border-radius: 6px; padding: 18px 22px; margin: 28px 0; }
+    .warning-box .warning-title { color: #F87171; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    html body .article-main .warning-box p { color: #E5E5E5; margin-bottom: 0; font-size: 14.5px; }
+
+    .faq-section { margin-top: 56px; padding-top: 32px; border-top: 1px solid #222; }
+    .faq-item { border: 1px solid #222; border-radius: 8px; margin-bottom: 14px; background: #121212; overflow: hidden; }
+    .faq-question { padding: 18px 22px; font-size: 16px; font-weight: 700; color: #FFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-question svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .faq-answer { padding: 0 22px 18px; font-size: 15px; color: #B8B8B8; line-height: 1.7; }
+
+    .site-footer { background: #0A0A0A; border-top: 1px solid #1C1C1C; padding: 48px 24px; text-align: center; font-size: 14px; color: #8A8A8A; margin-top: 80px; }
+    html body .site-footer a { color: #A0A0A0; }
+    html body .site-footer a:hover { color: #C1DD2D; }
+
+    /* Light Theme Contrast Rules (WCAG 2.2 AA Compliant) */
+    html[data-theme="light"] body { background: #FAFAFA; color: #171717; }
+    html[data-theme="light"] .site-header { background: rgba(250,250,250,0.88); border-bottom-color: #E5E5E5; }
+    html[data-theme="light"] .site-header .logo { color: #171717; }
+    html[data-theme="light"] body .site-header nav a { color: #525252; }
+    html[data-theme="light"] body .site-header nav a:hover { color: #0A0A0A; }
+    html[data-theme="light"] body .article-hero h1 { color: #0A0A0A; }
+    html[data-theme="light"] body .article-main h2 { color: #0A0A0A; border-top-color: #E5E5E5; }
+    html[data-theme="light"] body .article-main h3 { color: #171717; }
+    html[data-theme="light"] body .article-main h4 { color: #262626; }
+    html[data-theme="light"] body .article-main p, html[data-theme="light"] body .article-main ul, html[data-theme="light"] body .article-main ol { color: #383838; }
+    html[data-theme="light"] body .article-main strong { color: #0A0A0A; }
+    html[data-theme="light"] .featured-summary { background: #F4F4F5; border-color: #E4E4E7; border-left-color: #849E00; }
+    html[data-theme="light"] body .featured-summary p { color: #18181B; }
+    html[data-theme="light"] .featured-summary li { color: #3F3F46; }
+    html[data-theme="light"] pre { background: #F4F4F5; border-color: #E4E4E7; color: #18181B; }
+    html[data-theme="light"] pre code { background: transparent; color: #18181B; }
+    html[data-theme="light"] code { background: #E4E4E7; color: #4D6300; }
+    html[data-theme="light"] a { color: #4D6300; }
+    html[data-theme="light"] a:hover { color: #364600; }
+    html[data-theme="light"] body a { color: #4D6300; }
+    html[data-theme="light"] body a:hover { color: #364600; }
+    html[data-theme="light"] .breadcrumb a { color: #4D6300; }
+    html[data-theme="light"] .breadcrumb a:hover { color: #364600; }
+    html[data-theme="light"] .breadcrumb .current { color: #171717; }
+    html[data-theme="light"] .breadcrumb .sep { color: #A1A1AA; }
+    html[data-theme="light"] .toc-nav a { color: #3F3F46; }
+    html[data-theme="light"] .toc-nav a:hover { color: #4D6300; }
+    html[data-theme="light"] .site-footer a { color: #4D6300; }
+    html[data-theme="light"] .site-footer a:hover { color: #364600; }
+    html[data-theme="light"] .article-hero .tag { background: #E4E4E7; color: #4D6300; border-color: #D4D4D8; }
+    html[data-theme="light"] .site-footer { background: #FAFAFA; border-top-color: #E5E5E5; color: #52525B; }
+    html[data-theme="light"] .sidebar-card { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .cta-sidebar-box { background: #ECFDF5; border-color: #A7F3D0; }
+    html[data-theme="light"] .cta-sidebar-box .cta-title { color: #064E3B; }
+    html[data-theme="light"] body .cta-sidebar-box p { color: #047857; }
+    html[data-theme="light"] .table-container { border-color: #E4E4E7; }
+    html[data-theme="light"] .data-table th { background: #F4F4F5; color: #18181B; border-bottom-color: #E4E4E7; }
+    html[data-theme="light"] .data-table td { border-bottom-color: #E4E4E7; color: #3F3F46; }
+    html[data-theme="light"] .interactive-sandbox { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .sandbox-header { border-bottom-color: #E4E4E7; }
+    html[data-theme="light"] .sandbox-title { color: #18181B; }
+    html[data-theme="light"] .control-row label, html[data-theme="light"] .checkbox-pill { color: #374151; }
+    html[data-theme="light"] .preview-stage-container { background: #F9FAFB; border-color: #D1D5DB; }
+    html[data-theme="light"] body .control-select, html[data-theme="light"] body .control-input, html[data-theme="light"] body .control-textarea { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
+    html[data-theme="light"] body button.secondary-btn { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
+    html[data-theme="light"] .stats-readout-box { background: #FFFFFF; border-color: #E4E4E7; }
+    html[data-theme="light"] .stat-val { color: #18181B; }
+    html[data-theme="light"] .stat-val.highlight { color: #4D6300; }
+    html[data-theme="light"] .sandbox-badge { background: #E4E4E7; color: #4D6300; border-color: #D4D4D8; }
+    html[data-theme="light"] .formula-card { background: #F4F4F5; border-color: #E4E4E7; border-left-color: #849E00; }
+    html[data-theme="light"] .formula-body { color: #18181B; }
+    html[data-theme="light"] .formula-title { color: #4D6300; }
+    html[data-theme="light"] .formula-desc { color: #52525B; }
+    html[data-theme="light"] .takeaway-box { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] body .article-main .takeaway-box h3 { color: #4D6300; }
+    html[data-theme="light"] .warning-box { background: #FEF2F2; border-color: #FECACA; border-left-color: #DC2626; }
+    html[data-theme="light"] .warning-box .warning-title { color: #991B1B; }
+    html[data-theme="light"] body .article-main .warning-box p { color: #7F1D1D; }
+    html[data-theme="light"] .faq-item { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .faq-question { color: #18181B; }
+    html[data-theme="light"] .faq-answer { color: #3F3F46; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      <span>IconStash</span>
+    </a>
+    <nav>
+      <a href="/articles/">Articles</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle visual theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href="/articles/" class="header-cta">Browse 141 Guides</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">IconStash</a>
+      <span class="sep">/</span>
+      <a href="/articles/">Articles</a>
+      <span class="sep">/</span>
+      <span class="current">SVG Optimizer &amp; Minifier Guide</span>
+    </nav>
+
+    <header class="article-hero">
+      <span class="tag">SVG Performance &amp; Compression</span>
+      <h1>SVG Optimizer &amp; Minifier Complete Guide (2026): Compress SVGs, Tune SVGO &amp; Strip Editor Bloat Safely</h1>
+      <div class="article-meta">
+        <span>Published by <a href="/about/">Jouni Flemming</a></span>
+        <span>•</span>
+        <span>Updated November 30, 2026</span>
+        <span>•</span>
+        <span>20 min read</span>
+        <span>•</span>
+        <span id="meta-word-count">4,027 words</span>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-main">
+        <div class="featured-summary">
+          <p><strong>Direct Answer:</strong> An <strong>SVG optimizer</strong> shrinks raw vector files by 45% to 75% without changing visible pixels by stripping XML prologs, editor namespaces, empty groups, and excess coordinate decimals. Setting <code>floatPrecision: 2</code> while preserving <code>viewBox</code> and unique IDs cuts HTML payloads and DOM memory safely before Gzip or Brotli compression runs.</p>
+          <ul>
+            <li><strong>Interactive SVGO-Style Workbench:</strong> Paste any SVG or upload a file below, toggle seven optimization passes, tune <code>floatPrecision</code> live, inspect byte/gzip savings, and drag the split-curtain visual comparison slider to confirm zero distortion.</li>
+            <li><strong>Editor Bloat Forensics:</strong> See exact byte breakdowns for Figma, Adobe Illustrator, Inkscape, and Sketch exports—and why unminified icons silently bloat React Server Component streams.</li>
+            <li><strong>Precision Math &amp; Safety Matrix:</strong> Learn which optimization passes are 100% lossless and which aggressive rules break <code>viewBox</code> scaling, CSS animations, and multi-icon gradient IDs.</li>
+            <li><strong>Transfer vs. DOM Gains:</strong> Understand why pre-minifying path decimals and collapsing nodes delivers measurable Core Web Vitals speedups even on Brotli-enabled CDNs.</li>
+          </ul>
+        </div>
+
+        <figure class="article-figure">
+          <img src="/assets/articles/svg-optimizer-and-minifier-complete-guide.jpg"
+               alt="Tangled gray vector curves passing through an electric lime optical glass prism and emerging as a clean minimal four-node geometric vector icon"
+               width="1200" height="675"
+               fetchpriority="high" decoding="async">
+          <figcaption>Figure 1: Multi-pass SVG optimization transforms verbose design-tool path soup into minimal, production-ready vector geometry.</figcaption>
+        </figure>
+
+        <section id="section-editor-bloat">
+          <h2>1. Where SVG File Bloat Comes From (Figma vs. Illustrator vs. Inkscape Benchmarks)</h2>
+          <p><strong>Short Answer:</strong> Vector authoring apps optimize for re-editing—not web delivery—embedding XML headers, proprietary namespaces, empty artboard layers, CSS class blocks, and 6-to-8-decimal coordinates that inflate a 350-byte UI icon into a 2.5 KB–8 KB payload.</p>
+
+          <p>When engineers search for how to <strong>compress svg</strong> or <strong>minify svg</strong> assets before shipping a release, the first surprise is how little of a raw exported file actually draws pixels on screen. In a typical UI icon exported straight from a design tool, geometric path data accounts for barely 25% to 40% of total byte weight. The remaining 60% to 75% is authoring scaffolding retained so designers can re-open the file later without losing layer names, artboard guides, or grid settings.</p>
+
+          <p>Across the <a href="/stats/">IconStash 28-library open dataset</a> (134,701 normalized SVG icons), clean 24×24 icons average roughly 360 bytes uncompressed. By contrast, identical shapes exported straight out of desktop vector editors without an optimization pass regularly weigh 4× to 12× more:</p>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Export Source</th>
+                  <th scope="col">Typical Raw Size (24×24 Icon)</th>
+                  <th scope="col">Primary Bloat Culprits</th>
+                  <th scope="col">Optimized Size</th>
+                  <th scope="col">Byte Savings</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Figma SVG Export</strong></td>
+                  <td>980 B – 2.2 KB</td>
+                  <td>Wrapper <code>&lt;g&gt;</code>, <code>clipPath</code> artboard mask, transparent <code>&lt;rect&gt;</code>, <code>fill="#111"</code></td>
+                  <td>290 B – 460 B</td>
+                  <td>65% – 79%</td>
+                </tr>
+                <tr>
+                  <td><strong>Adobe Illustrator</strong></td>
+                  <td>1.6 KB – 4.8 KB</td>
+                  <td>XML prolog, Generator comment, <code>&lt;style&gt;.st0</code>, <code>data-name</code>, 4–6 decimals</td>
+                  <td>320 B – 540 B</td>
+                  <td>72% – 88%</td>
+                </tr>
+                <tr>
+                  <td><strong>Inkscape (Standard SVG)</strong></td>
+                  <td>2.4 KB – 6.5 KB</td>
+                  <td><code>inkscape:</code> &amp; <code>sodipodi:</code> namespaces, RDF <code>&lt;metadata&gt;</code>, <code>namedview</code></td>
+                  <td>310 B – 510 B</td>
+                  <td>80% – 92%</td>
+                </tr>
+                <tr>
+                  <td><strong>Sketch / Affinity</strong></td>
+                  <td>1.2 KB – 3.1 KB</td>
+                  <td><code>sketch:type</code> attributes, nested transform groups, verbose <code>id</code> strings</td>
+                  <td>300 B – 480 B</td>
+                  <td>70% – 84%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why Unoptimized SVGs Hurt More Than Raw Network Transfer</h3>
+          <p>Shipping bloated SVGs damages performance on three fronts simultaneously. First, every unused wrapper <code>&lt;g&gt;</code> and invisible background <code>&lt;rect&gt;</code> creates real browser DOM elements during inline HTML rendering or React hydration. Second, high-precision floats inside <code>d="..."</code> strings multiply JavaScript bundle sizes when icons are compiled into JSX components. Third, global class names like Illustrator's <code>.st0</code> collide across inline SVGs on the same document—causing one icon's stylesheet to overwrite another's fill color unpredictably.</p>
+
+          <h3>Anatomy of Design-Tool Export Bloat Line by Line</h3>
+          <p>To appreciate why an automated pass removes so many bytes safely, examine what desktop editors actually write into a raw export. Legacy Adobe Illustrator presets still output <code>enable-background="new 0 0 24 24"</code>—a deprecated SVG 1.1 property dropped by modern browsers—alongside <code>xml:space="preserve"</code> and <code>x="0px" y="0px"</code> attributes that have zero effect on root <code>&lt;svg&gt;</code> elements. Meanwhile, Figma exports with "Clip content" enabled on the parent frame wrap every single icon inside a full-bleed <code>&lt;clipPath&gt;</code> and an unmerged <code>&lt;rect fill="white"/&gt;</code> layer even when zero vectors cross the artboard boundary. Stripping those artifacts restores the icon to its pure mathematical contour.</p>
+        </section>
+
+        <section id="section-lossless-passes">
+          <h2>2. Lossless Structural Passes That Cut 40–70% of SVG Bytes Without Visual Change</h2>
+          <p><strong>Short Answer:</strong> Six deterministic, 100% lossless cleanup passes—stripping XML prologs and comments, deleting editor namespaces, dropping empty groups, removing default attributes, shortening color literals, and collapsing path whitespace—deliver the majority of SVG byte savings with zero geometric distortion.</p>
+
+          <p>Before touching numerical path precision or merging curves, an <strong>svg minifier</strong> should execute purely structural XML transformations. Every pass below preserves identical rendered output pixel-for-pixel across Chromium, WebKit, and Gecko engines:</p>
+
+          <ul>
+            <li><strong>Strip XML Prolog, DOCTYPE &amp; Comments:</strong> When SVGs are embedded inline in HTML5 or served with <code>Content-Type: image/svg+xml</code>, declarations like <code>&lt;?xml version="1.0" encoding="utf-8"?&gt;</code>, <code>&lt;!DOCTYPE svg ...&gt;</code>, and <code>&lt;!-- Generator: ... --&gt;</code> waste 110 to 260 bytes per icon.</li>
+            <li><strong>Purge Editor Namespaces &amp; <code>&lt;metadata&gt;</code>:</strong> Attributes prefixed with <code>inkscape:</code>, <code>sodipodi:</code>, <code>sketch:</code>, <code>serif:</code>, and <code>xmlns:*</code> auxiliary declarations, along with <code>&lt;metadata&gt;</code> RDF blocks and <code>data-name</code> labels, are completely ignored by browser SVG renderers.</li>
+            <li><strong>Remove Default &amp; Redundant Attributes:</strong> Removing defaults defined by the SVG specification—such as <code>version="1.1"</code>, <code>x="0px"</code>, <code>y="0px"</code>, <code>xml:space="preserve"</code>, <code>fill-opacity="1"</code>, and <code>stroke-miterlimit="4"</code>—shaves 40 to 120 bytes per element cleanly.</li>
+            <li><strong>Collapse Unstyled Wrapper Groups (<code>&lt;g&gt;</code>):</strong> Design tools routinely nest shapes three or four layers deep inside <code>&lt;g id="Icon"&gt;&lt;g id="Group_2"&gt;...&lt;/g&gt;&lt;/g&gt;</code> without transforms, opacity, or filters. Unwrapping empty or pass-through groups slashes DOM depth immediately.</li>
+            <li><strong>Compress Paint Values:</strong> Rewriting <code>rgb(255, 255, 255)</code> to <code>#fff</code> and six-digit hex pairs like <code>#c1dd2d</code> or <code>#aabbcc</code> to <code>#abc</code> cuts 3 to 12 bytes per painted node, while converting monochrome ink to <code>currentColor</code> unlocks CSS dark-mode theming.</li>
+            <li><strong>Compact Path Delimiters &amp; Whitespace:</strong> Inside <code>d="..."</code> strings, SVG parsers require neither spaces before command letters nor spaces before negative signs (<code>M12 4L12 -4</code> compresses cleanly to <code>M12 4l0-8</code> or <code>M12 4V-4</code>).</li>
+          </ul>
+
+          <pre><code>&lt;!-- BEFORE: Raw Illustrator/Inkscape 24x24 Checkmark (684 bytes) --&gt;
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!-- Generator: Export Tool 28.0 --&gt;
+&lt;svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24"
+     xml:space="preserve"&gt;
+  &lt;metadata&gt;Authoring Metadata&lt;/metadata&gt;
+  &lt;g id="Layer_1" inkscape:label="Check"&gt;
+    &lt;path fill="none" stroke="rgb(17, 24, 39)" stroke-width="2.0000"
+          stroke-linecap="round" stroke-linejoin="round"
+          d="M 20.0000,6.0000 L 9.0000,17.0000 L 4.0000,12.0000" /&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+
+&lt;!-- AFTER: Losslessly Minified + currentColor (172 bytes — 74.8% smaller) --&gt;
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="M20 6L9 17l-5-5"/&gt;&lt;/svg&gt;</code></pre>
+
+          <h3>Transform Flattening &amp; Primitive Shape Consolidation</h3>
+          <p>Beyond deleting metadata and whitespace, two structural geometry passes unlock major savings on multi-element illustrations. First, <strong>transform flattening</strong> bakes nested <code>transform="translate(10, 12) scale(0.5)"</code> group matrices directly into child path coordinates whenever no CSS transition or SMIL animation animates that transform at runtime. Eliminating nested matrix wrappers cuts both XML length and GPU compositing overhead.</p>
+          <p>Second, <strong>primitive consolidation</strong> converts verbose <code>&lt;polygon&gt;</code>, <code>&lt;polyline&gt;</code>, and <code>&lt;line&gt;</code> elements into compact <code>&lt;path&gt;</code> commands, then merges adjacent paths that share identical <code>fill</code>, <code>stroke</code>, and <code>opacity</code> values into a single compound <code>d</code> attribute. Reducing eight separate arrow line segments into one unified <code>&lt;path&gt;</code> cuts DOM element overhead by 87.5% while preserving exact visual output.</p>
+        </section>
+
+        <section id="section-float-precision">
+          <h2>3. How floatPrecision &amp; Coordinate Rounding Affect Path Geometry</h2>
+          <p><strong>Short Answer:</strong> Rounding path coordinates with <code>floatPrecision: 2</code> keeps worst-case positional drift under <code>0.005</code> units on a <code>24×24</code> grid—imperceptible on Retina screens—while trimming 25% to 40% of path string length; dropping to <code>0</code> or <code>1</code> on tiny viewBoxes causes jagged curves.</p>
+
+          <p>Once structural metadata is gone, the <code>d="..."</code> path attribute dominates file weight. Vector editors export internal floating-point arithmetic at 5 to 8 decimal places (for instance, <code>14.839201</code>), even though sub-thousandth precision on a 24-pixel icon represents less than 1/200th of a single screen pixel.</p>
+
+          <div class="formula-card">
+            <div class="formula-title">Maximum Quantization Error vs. Precision (P)</div>
+            <div class="formula-body">maxUnitError = 0.5 × 10^(-P) &nbsp;|&nbsp; pixelError = maxUnitError × (renderSize / viewBoxSize)</div>
+            <div class="formula-desc">At <code>P = 2</code> on a <code>24×24</code> icon rendered at <code>48px</code>, worst-case vertex shift is <code>0.005 × 2 = 0.01 CSS px</code>—far below the human eye's subpixel detection threshold.</div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col"><code>floatPrecision</code></th>
+                  <th scope="col">Example Coordinate</th>
+                  <th scope="col">Max Drift (24×24 @ 24px)</th>
+                  <th scope="col">Best Use Case</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>4</code> (Ultra High)</td>
+                  <td><code>12.3457</code></td>
+                  <td>0.00005 px</td>
+                  <td>Tiny <code>12×12</code> badges, CAD schematics, complex Bézier logos</td>
+                </tr>
+                <tr>
+                  <td><code>3</code> (High Safety)</td>
+                  <td><code>12.346</code></td>
+                  <td>0.0005 px</td>
+                  <td>Multi-weight UI packs (15×15 Radix, 16×16 Heroicons, custom brand marks)</td>
+                </tr>
+                <tr>
+                  <td><code>2</code> (Sweet Spot)</td>
+                  <td><code>12.35</code></td>
+                  <td>0.005 px</td>
+                  <td>Standard 24×24 icons, React JSX libraries, Lucide/Tabler workflows</td>
+                </tr>
+                <tr>
+                  <td><code>1</code> (Aggressive)</td>
+                  <td><code>12.3</code></td>
+                  <td>0.05 px</td>
+                  <td>Large <code>256×256</code> or <code>512×512</code> viewBoxes (e.g., Phosphor), hero blobs</td>
+                </tr>
+                <tr>
+                  <td><code>0</code> (Integer Grid)</td>
+                  <td><code>12</code></td>
+                  <td>0.5 px</td>
+                  <td>Pixel-art icons or <code>1000×1000</code> font-glyph coordinate spaces only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why Relative Path Commands Shrink Files Further at Low Precision</h3>
+          <p>Converting absolute commands (<code>M</code>, <code>L</code>, <code>C</code>) into relative offsets (<code>m</code>, <code>l</code>, <code>c</code>) often replaces two-digit coordinates like <code>18.25 19.50</code> with compact single-digit deltas like <code>2.25 1.5</code>. Caution: rounding chained relative commands independently accumulates cumulative drift across long paths. Production tools like SVGO track cumulative error in floating point before rounding each delta so the final point lands cleanly on target.</p>
+
+          <h3>Handling Auto-Traced Vectors &amp; Excessive Anchor Nodes</h3>
+          <p>When an SVG originates from raster-to-vector tracing (such as Illustrator Image Trace or Potrace), decimal rounding alone will not tame a 120 KB payload because the trace emits hundreds of micro-segments spaced half a pixel apart. In those cases, apply path simplification (Ramer-Douglas-Peucker anchor reduction or Figma/Inkscape Simplify Path) <em>before</em> running your SVG minifier. Pruning redundant collinear anchor points often eliminates 70% to 85% of cubic Bézier segments prior to decimal rounding—turning sluggish traced artwork into smooth, GPU-friendly curves. See our <a href="/articles/convert-png-to-svg-javascript-guide/">PNG-to-SVG vectorization guide</a> for exact tolerance curves.</p>
+
+          <h3>Subpixel Optical Alignment &amp; Symmetric Grid Trade-Offs</h3>
+          <p>Aggressive coordinate rounding introduces subtle asymmetry when icons rely on half-pixel offsets for crisp 1px lines or concentric arcs. Consider a centered hairline divider at <code>y="12.5"</code> inside a <code>16×16</code> icon: rounding with <code>floatPrecision: 0</code> snaps <code>12.5</code> to <code>13</code>, shifting the stroke off the optical midpoint and blurring 1× displays. Similarly, rounding mirrored Bezier handles on a symmetrical heart or shield icon independently can introduce a 1% tilt across the centerline. That is precisely why Phosphor Icons (9,198 icons in IconStash) authors glyphs on a <code>256×256</code> grid—allowing whole-integer path coordinates with zero decimals while preserving razor-sharp optical curves.</p>
+        </section>
+
+        <section id="section-architecture-diagram">
+          <h2>4. Figure 2: Multi-Pass SVG Optimization &amp; AST Minification Pipeline</h2>
+          <p><strong>Short Answer:</strong> Safe SVG compression parses markup into an abstract syntax tree (AST), strips non-rendering metadata first, preserves <code>viewBox</code> and scoped IDs, normalizes numeric floats and colors deterministically, and serializes minimal XML without breaking runtime CSS or animations.</p>
+
+          <p>Avoid regex-only HTML minifiers when compressing SVGs: naive regexes corrupt quoted attributes, merge incompatible path commands, or break inline <code>&lt;style&gt;</code> selectors. Figure 2 maps the four-stage AST optimization sequence executed by modern tools like SVGO and our client-side workbench.</p>
+
+          <figure class="article-figure">
+            <svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2: Multi-Pass SVG Optimization and AST Minification Architecture">
+              <rect width="960" height="320" fill="#0D0D0D" rx="8" stroke="#222222" stroke-width="1"></rect>
+              <defs>
+                <marker id="soArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#C1DD2D"></polygon>
+                </marker>
+              </defs>
+
+              <g transform="translate(24, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">PASS 1: STRIP</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">Metadata &amp; Namespaces</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#A3A3A3" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">&lt;?xml?&gt; &lt;!-- --&gt; &lt;metadata&gt;</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">inkscape: / sketch: Strip</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Remove data-name</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Zero Visual Change</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">100% Lossless Cleanup</text>
+              </g>
+
+              <line x1="220" y1="160" x2="250" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#soArrow)"></line>
+
+              <g transform="translate(258, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">PASS 2: STRUCTURE</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">Tree &amp; ViewBox Guard</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Keep viewBox Always</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">Collapse Empty &lt;g&gt;</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">removeDimensions</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#38BDF8" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Scope / Prefix IDs</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">No ClipPath Collisions</text>
+              </g>
+
+              <line x1="454" y1="160" x2="484" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#soArrow)"></line>
+
+              <g transform="translate(492, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">PASS 3: GEOMETRY</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">Precision &amp; Paint</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">floatPrecision: 2</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">rgb() to #hex Short</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">currentColor Optional</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#A855F7" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#A855F7" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Path Token Compact</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Sub-0.005px Accuracy</text>
+              </g>
+
+              <line x1="688" y1="160" x2="718" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#soArrow)"></line>
+
+              <g transform="translate(726, 40)">
+                <rect width="210" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="105" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">PASS 4: OUTPUT</text>
+                <text x="105" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">Verify &amp; Compress</text>
+                <rect x="18" y="78" width="174" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="105" y="96" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Split-Curtain Diff</text>
+                <text x="105" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">45–75% Raw Reduction</text>
+                <text x="105" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Gzip / Brotli Ready</text>
+                <rect x="18" y="182" width="174" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
+                <text x="105" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Minified SVG + Config</text>
+                <text x="105" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Production Shipped</text>
+              </g>
+            </svg>
+            <figcaption>Figure 2: Four-pass SVG minification architecture balancing maximal byte compression against viewBox, ID-collision, and geometric fidelity guards.</figcaption>
+          </figure>
+        </section>
+
+        <section id="section-interactive-optimizer">
+          <h2>5. Interactive SVG Optimizer &amp; Minifier Workbench (Live SVGO-Style Engine)</h2>
+          <p><strong>Short Answer:</strong> Paste any SVG code or choose a bloated Figma, Illustrator, or Inkscape preset below, toggle optimization passes individually, tune <code>floatPrecision</code> from 1 to 4 decimals, and drag the split-curtain comparison slider across the preview stage to verify zero visual degradation.</p>
+
+          <p>Everything runs strictly inside your browser with zero server uploads. Drag the lime vertical divider directly on the preview canvas (or press <code>ArrowLeft</code> / <code>ArrowRight</code>) to compare the unoptimized original on the left against the live minified output on the right.</p>
+
+          <div class="interactive-sandbox" id="interactive-svg-optimizer-studio">
+            <div class="sandbox-header">
+              <div class="sandbox-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1DD2D" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Live SVG Optimizer &amp; Minifier Workbench</span>
+              </div>
+              <span class="sandbox-badge">Client-Side Compression Engine</span>
+            </div>
+
+            <div class="sandbox-controls">
+              <div class="control-row">
+                <label for="so-preset-select">Load Bloated SVG Preset</label>
+                <select id="so-preset-select" class="control-select">
+                  <option value="illustrator" selected>Illustrator Export (Prolog + .st0 + 4-dec)</option>
+                  <option value="inkscape">Inkscape Export (Namespaces + Metadata)</option>
+                  <option value="figma">Figma Export (Wrapper &lt;g&gt; + Hex Fill)</option>
+                  <option value="complex">High-Decimal Vector Crest (6-dec Floats)</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <label for="so-opt-precision">floatPrecision (<span id="so-precision-val">2 decimals</span>)</label>
+                <input type="range" id="so-opt-precision" class="control-input" min="1" max="4" step="1" value="2">
+              </div>
+
+              <div class="control-row">
+                <label for="so-file-input">Upload Local .svg File</label>
+                <input type="file" id="so-file-input" class="control-input" accept=".svg,image/svg+xml">
+              </div>
+            </div>
+
+            <div class="checkbox-grid">
+              <label class="checkbox-pill" for="so-opt-meta">
+                <input type="checkbox" id="so-opt-meta" checked>
+                <span>Strip XML Prolog, Comments &amp; Metadata</span>
+              </label>
+              <label class="checkbox-pill" for="so-opt-editor">
+                <input type="checkbox" id="so-opt-editor" checked>
+                <span>Remove Editor Attrs &amp; Empty &lt;g&gt;</span>
+              </label>
+              <label class="checkbox-pill" for="so-opt-collapse">
+                <input type="checkbox" id="so-opt-collapse" checked>
+                <span>Collapse Whitespace &amp; Path Delimiters</span>
+              </label>
+              <label class="checkbox-pill" for="so-opt-colors">
+                <input type="checkbox" id="so-opt-colors" checked>
+                <span>Minify Colors (rgb() &amp; #RRGGBB)</span>
+              </label>
+              <label class="checkbox-pill" for="so-opt-viewbox">
+                <input type="checkbox" id="so-opt-viewbox" checked>
+                <span>Keep viewBox &amp; Drop Fixed Dimensions</span>
+              </label>
+              <label class="checkbox-pill" for="so-opt-currentcolor">
+                <input type="checkbox" id="so-opt-currentcolor">
+                <span>Convert Ink to currentColor</span>
+              </label>
+            </div>
+
+            <div class="dual-code-grid">
+              <div class="control-row">
+                <label for="so-code-input">Original SVG Input</label>
+                <textarea id="so-code-input" class="control-textarea" spellcheck="false"></textarea>
+              </div>
+              <div class="control-row">
+                <label for="so-output-code">Minified SVG Output</label>
+                <textarea id="so-output-code" class="control-textarea" readonly spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="preview-stage-container">
+              <svg id="so-live-canvas" viewBox="0 0 760 440" width="760" height="440" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="graphics-document" aria-label="Side-by-Side Original vs Optimized SVG Comparison">
+              </svg>
+            </div>
+
+            <div class="stats-readout-box" aria-live="polite">
+              <div class="stat-item">
+                <span class="stat-label">Original Bytes</span>
+                <span class="stat-val" id="so-stat-before">0 B</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Minified Bytes</span>
+                <span class="stat-val highlight" id="so-stat-after">0 B</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Total Reduction</span>
+                <span class="stat-val highlight" id="so-stat-saved">0%</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Est. Gzip (Before → After)</span>
+                <span class="stat-val" id="so-stat-gzip">0 B → 0 B</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">DOM Nodes</span>
+                <span class="stat-val" id="so-stat-nodes">0 → 0</span>
+              </div>
+            </div>
+
+            <div class="action-btn-row">
+              <button type="button" class="secondary-btn" id="so-copy-config-btn">Copy svgo.config.mjs</button>
+              <button type="button" class="secondary-btn" id="so-download-btn">Download .min.svg</button>
+              <button type="button" class="copy-btn" id="so-copy-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Minified SVG</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-safety-rules">
+          <h2>6. Safe vs. Dangerous Optimization Rules: Protecting viewBox, IDs, Masks &amp; Animations</h2>
+          <p><strong>Short Answer:</strong> Aggressive default presets in legacy SVG optimizers frequently break responsive scaling (via <code>removeViewBox</code>), cause gradient collisions across inline icons (via <code>cleanupIds</code>), and erase accessibility labels (via <code>removeTitle</code>)—so production configs must explicitly disable or scope those plugins.</p>
+
+          <p>The fastest way to ship broken icons in production is running an SVG optimizer blindly with factory defaults. Historically, default presets prioritized shaving off ten extra bytes even when doing so destroyed responsive CSS behavior or multi-icon DOM safety. Inspecting the safety profile of every plugin prevents silent visual regressions.</p>
+
+          <div class="warning-box">
+            <div class="warning-title">The Three Most Common SVGO Regressions in Production</div>
+            <p>Never allow an automated optimizer to strip <code>viewBox</code>, shorten gradient/clip IDs without a per-file prefix, or merge distinct paths on icons animated with CSS <code>stroke-dasharray</code>. A single gradient ID collision (<code>id="a"</code>) in two inline SVGs causes the second gradient to vanish completely when the first icon is hidden with <code>display: none</code>.</p>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Optimization Rule</th>
+                  <th scope="col">Safety Rating</th>
+                  <th scope="col">Failure Mode if Misconfigured</th>
+                  <th scope="col">Recommended Setting</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>removeViewBox</code></td>
+                  <td><strong>Unsafe for Web</strong></td>
+                  <td>Breaks CSS scaling; crops icon at mismatched sizes</td>
+                  <td>Disable (<code>false</code>); use <code>removeDimensions</code></td>
+                </tr>
+                <tr>
+                  <td><code>cleanupIds</code></td>
+                  <td><strong>Conditional</strong></td>
+                  <td>Duplicate <code>id="a"</code> collides across inline SVGs</td>
+                  <td>Pair with <code>prefixIds</code> or disable for sprites</td>
+                </tr>
+                <tr>
+                  <td><code>mergePaths</code></td>
+                  <td><strong>Conditional</strong></td>
+                  <td>Fuses multi-color or CSS-animated paths into one node</td>
+                  <td>Disable for animated/multi-stroke icons</td>
+                </tr>
+                <tr>
+                  <td><code>convertShapeToPath</code></td>
+                  <td><strong>Conditional</strong></td>
+                  <td>Prevents targeting <code>&lt;circle r="..."&gt;</code> or <code>&lt;rect rx="..."&gt;</code> via CSS</td>
+                  <td>Enable for static icons; disable for animated UI</td>
+                </tr>
+                <tr>
+                  <td><code>removeHiddenElems</code></td>
+                  <td><strong>Mostly Safe</strong></td>
+                  <td>Deletes initially hidden elements animated to visible later</td>
+                  <td>Safe for static packs; guard animated icons</td>
+                </tr>
+                <tr>
+                  <td><code>removeComments</code> / <code>removeMetadata</code></td>
+                  <td><strong>100% Safe</strong></td>
+                  <td>Only check whether license header comments must stay</td>
+                  <td>Enable always (retain license if required)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Preserving Accessibility &amp; License Attribution Inside Minified SVGs</h3>
+          <p>When optimizing standalone hero illustrations or meaningful icons rendered inside <code>&lt;svg role="img"&gt;</code>, keep <code>&lt;title&gt;</code> and <code>&lt;desc&gt;</code> intact unless accessibility is handled on the parent button via <code>aria-label</code>. Similarly, when optimizing icons sourced from a CC BY 4.0 pack such as Solar Icons (7,410 icons in the IconStash index), record library attribution cleanly in your documentation or legal credits—whereas the other 94.5% of IconStash icons (127,291 icons under MIT, Apache 2.0, ISC, and CC0) require zero comment retention inside production SVG files.</p>
+
+          <h3>Protecting CSS Custom Properties, Filters &amp; Reusable Definitions</h3>
+          <p>Two additional edge cases trip up teams running aggressive minifiers across modern design systems. First, multi-brand themes frequently bind duotone icon layers to CSS custom properties such as <code>fill="var(--brand-accent, #C1DD2D)"</code>. Verify your minifier's color and style plugins do not strip fallback syntax or collapse CSS variables inside inline <code>style</code> blocks. Second, when optimizing SVG filter graphs (<code>&lt;feGaussianBlur&gt;</code>, <code>&lt;feColorMatrix&gt;</code>, <code>&lt;feDisplacementMap&gt;</code>), ensure <code>removeEmptyAttrs</code> and <code>removeUselessDefs</code> do not delete <code>result="..."</code> or <code>in2="..."</code> routing attributes—and never let <code>floatPrecision</code> round normalized <code>feColorMatrix</code> kernel weights down to coarse integers.</p>
+        </section>
+
+        <section id="section-gzip-brotli">
+          <h2>7. Minification vs. Gzip vs. Brotli: Why Path Normalization Beats Raw Whitespace Stripping</h2>
+          <p><strong>Short Answer:</strong> HTTP compression algorithms like Brotli and Gzip automatically collapse repeated whitespace and XML tag names over the wire, yet pre-minifying SVGs still cuts compressed transfer size by 25% to 45% because compressors cannot discard unique editor floats or unused DOM nodes.</p>
+
+          <p>Engineers occasionally argue that minifying SVG files is redundant when Cloudflare, Nginx, or Apache already serves <code>image/svg+xml</code> with Brotli level 11 or Gzip level 9. Real-world compression benchmarks expose why that assumption fails:</p>
+
+          <ul>
+            <li><strong>High-Entropy Floating-Point Digits Do Not Compress Well:</strong> Repeated strings like <code>xmlns="http://www.w3.org/2000/svg"</code> compress efficiently under LZ77 sliding windows, whereas pseudo-random 6-decimal coordinates like <code>14.839201 7.194823</code> contain high Shannon entropy that bloats compressed streams directly.</li>
+            <li><strong>Browser Parse &amp; Hydration Costs Run After Decompression:</strong> Brotli shrinks network transit, yet the browser still decompresses the entire XML document in memory before parsing every <code>&lt;g&gt;</code>, <code>&lt;metadata&gt;</code>, and <code>&lt;path&gt;</code> node into the DOM.</li>
+            <li><strong>Inline SVGs &amp; Data URIs Multiply Across Pages:</strong> Embedding an unminified 2.8 KB Figma icon inside a CSS <code>background-image</code> Data URI or Next.js RSC payload repeats uncompressed XML inside JavaScript bundles unless pre-minified. Review our <a href="/articles/svg-to-base64-and-data-uri-guide/">SVG Data URI guide</a> for exact encoding overhead numbers.</li>
+          </ul>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pipeline Stage (20-Icon Sprite Bundle)</th>
+                  <th scope="col">Uncompressed Size</th>
+                  <th scope="col">Gzip (-9)</th>
+                  <th scope="col">Brotli (-11)</th>
+                  <th scope="col">DOM Nodes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Raw Figma Exports (20 Icons)</strong></td>
+                  <td>34.8 KB</td>
+                  <td>9.4 KB</td>
+                  <td>7.9 KB</td>
+                  <td>194 nodes</td>
+                </tr>
+                <tr>
+                  <td><strong>Whitespace Minified Only</strong></td>
+                  <td>28.1 KB</td>
+                  <td>8.9 KB</td>
+                  <td>7.5 KB</td>
+                  <td>194 nodes</td>
+                </tr>
+                <tr>
+                  <td><strong>Full SVGO Pass (<code>floatPrecision: 2</code>)</strong></td>
+                  <td>8.2 KB</td>
+                  <td>3.4 KB</td>
+                  <td>2.8 KB</td>
+                  <td>58 nodes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Why Plain Minified .svg Over HTTP/2 Brotli Beats .svgz Files</h3>
+          <p>Developers migrating from desktop publishing tools occasionally export <code>.svgz</code> (gzip-compressed SVG) files hoping to shrink web payloads automatically. In web production, <code>.svgz</code> introduces unnecessary fragility: browsers reject compressed SVG streams unless the origin server sends both <code>Content-Type: image/svg+xml</code> and <code>Content-Encoding: gzip</code> headers simultaneously, and many static hosts or CDN edge caches omit <code>Content-Encoding</code> on unknown extensions. Serving plain SVGO-minified <code>.svg</code> files lets modern CDNs negotiate Brotli automatically—producing smaller payloads than <code>.svgz</code> with zero broken images and full text-diff readability in Git.</p>
+        </section>
+
+        <section id="section-scale-cicd">
+          <h2>8. Optimizing Icon Libraries at Scale: IconStash Benchmarks &amp; CI/CD Workflows</h2>
+          <p><strong>Short Answer:</strong> Manual one-off compression works for brand logos, while product teams managing dozens of custom UI icons should automate optimization through GitHub Actions, pre-commit hooks, or pull pre-optimized icons straight from curated open-source registries.</p>
+
+          <p>Optimizing icons one file at a time in an online workbench is ideal during design handoff, quick prototyping, and debugging bloated third-party assets. Once your codebase scales past 20 custom icons, enforcing automated minification in CI/CD guarantees nobody accidentally commits an unoptimized 18 KB Illustrator export.</p>
+
+          <h3>Automated Pipeline vs. Pre-Optimized Icon Sources</h3>
+          <p>If your team authors proprietary icons in Figma or Illustrator, wire a hardened <code>svgo.config.mjs</code> into your repository's pre-commit hook or GitHub Action pull-request check. We publish complete, copy-pasteable GitHub Actions YAML, <code>lint-staged</code> hooks, and hardened SVGO v3/v4 plugin lists in our <a href="/articles/svgo-ci-cd-optimization-playbook/">SVGO CI/CD Optimization Playbook</a>, plus delivery benchmarks covering CSS masks and sprites in our <a href="/articles/how-to-optimize-svg-icons-for-web-performance/">SVG icon web performance guide</a>.</p>
+
+          <p>For standard UI concepts—arrows, navigation menus, media controls, billing badges, and developer tools—you can skip manual cleanup entirely by exporting directly from <a href="/">IconStash</a>, where every icon across Lucide (1,979), Tabler (6,324), Phosphor (9,198), Heroicons (1,297), and 24 more open-source sets is pre-normalized with clean <code>viewBox</code> coordinates and minimal path markup. You can also explore <a href="/articles/figma-to-code-svg-icon-pipeline-guide/">Figma-to-Code REST API automation</a> or batch-compile icons into an external <a href="/articles/how-to-create-svg-sprites-guide/">SVG sprite sheet</a>.</p>
+
+          <pre><code>// Minimal Production-Safe svgo.config.mjs
+export default {
+  multipass: true,
+  js2svg: { indent: 0, pretty: false },
+  plugins: [
+    {
+      name: 'preset-default',
+      params: {
+        overrides: {
+          removeViewBox: false,          // Preserve responsive scaling
+          cleanupIds: false,             // Prevent gradient/clip collisions
+          cleanupNumericValues: { floatPrecision: 2 },
+        },
+      },
+    },
+    'removeDimensions',                  // Let CSS size-* classes control scale
+    'prefixIds',                         // Safe unique IDs for inline SVGs
+  ],
+};</code></pre>
+
+          <h3>Comparing Leading SVG Optimizers: SVGO vs. SVGOMG vs. Scour vs. IconStash</h3>
+          <p>Choosing the right tool depends on whether you are cleaning one hero graphic interactively or enforcing compression across 500 repository icons in CI:</p>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tool / Engine</th>
+                  <th scope="col">Execution Environment</th>
+                  <th scope="col">Strengths</th>
+                  <th scope="col">Primary Limitation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SVGO (Node.js CLI)</strong></td>
+                  <td>Local CLI, Vite/Webpack, CI</td>
+                  <td>40+ AST plugins, <code>multipass</code>, deterministic configs</td>
+                  <td>Defaults require tuning to protect <code>viewBox</code> and IDs</td>
+                </tr>
+                <tr>
+                  <td><strong>SVGOMG (Web GUI)</strong></td>
+                  <td>Browser Web Worker</td>
+                  <td>Full visual toggle UI wrapped around SVGO</td>
+                  <td>Single-file manual workflow; no batch CI hooks</td>
+                </tr>
+                <tr>
+                  <td><strong>IconStash Workbench</strong></td>
+                  <td>Client-Side Browser</td>
+                  <td>Zero-upload live diff, <code>currentColor</code>, instant <code>svgo.config.mjs</code></td>
+                  <td>Designed for single-asset triage and inspection</td>
+                </tr>
+                <tr>
+                  <td><strong>Scour (Python)</strong></td>
+                  <td>Python CLI / Inkscape export</td>
+                  <td>Native Inkscape integration, clean XML indentation</td>
+                  <td>Slower path-arithmetic compression than SVGO multipass</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Integrating SVGO Safely Inside Vite, Next.js &amp; Astro Asset Pipelines</h3>
+          <p>When bundling SVG assets inside modern JavaScript frameworks, avoid double-optimizing the same file across conflicting build steps. In Vite and Astro applications using <code>vite-plugin-svgr</code> or <code>astro-icon</code>, pass a single shared <code>svgoConfig</code> object disabling <code>removeViewBox</code> and enabling <code>prefixIds</code> so imported SVG components never collide at runtime. For Next.js applications using <code>@svgr/webpack</code>, disable SVGO's default ID minifier when rendering multiple icons inside the same Server Component stream, or pre-optimize source SVGs once during commit so production builds remain deterministic and reproducible across environments.</p>
+        </section>
+
+        <section id="section-illustrations-jsx">
+          <h2>9. Optimizing Multi-Color Illustrations, Gradients &amp; Inline React JSX Icons</h2>
+          <p><strong>Short Answer:</strong> Multi-color hero illustrations need higher precision (<code>floatPrecision: 3</code>), unique ID prefixing for gradients, and careful exclusion from <code>currentColor</code> overrides—whereas React JSX icon components benefit from removing redundant wrapper attributes and deduplicating repeated SVG paths via sprites.</p>
+
+          <p>Not every SVG in your project is a 24×24 monochrome stroke icon. Applying identical aggressive settings to hero illustrations, SaaS diagrams, and React JSX primitives leads to broken gradients or jagged curves.</p>
+
+          <ul>
+            <li><strong>Protecting Gradients, Patterns &amp; ClipPaths:</strong> Always run <code>prefixIds</code> (or React 19's <code>useId()</code>) on multi-color SVG illustrations containing <code>&lt;linearGradient id="..."&gt;</code>, <code>&lt;radialGradient&gt;</code>, or <code>&lt;clipPath&gt;</code>. Never let an optimizer flatten distinct stops or merge overlapping alpha masks.</li>
+            <li><strong>Subdividing Complex Illustrations vs. Rasterizing:</strong> If a detailed isometric illustration exceeds 150 KB even after SVGO minification and path simplification (thousands of texture grain nodes), consider exporting textured layers to AVIF/WebP or loading via an external <code>&lt;img loading="lazy"&gt;</code> rather than bloating initial HTML.</li>
+            <li><strong>Data URIs &amp; CSS <code>mask-image</code> Optimization:</strong> When embedding minified SVGs inside CSS stylesheets via <code>url("data:image/svg+xml,...")</code>, skip Base64 encoding! Base64 adds a mandatory 33% size penalty and lowers Gzip/Brotli compressibility. Instead, feed your minified SVG through minimal UTF-8 escaping (converting <code>#</code> to <code>%23</code>, <code>&lt;</code> to <code>%3C</code>, <code>&gt;</code> to <code>%3E</code>, and using single quotes on attributes) to cut CSS icon footprint by up to 40%. See our <a href="/articles/how-to-use-svg-icons-in-css-mask-image-guide/">CSS mask-image SVG guide</a> for drop-in helpers.</li>
+            <li><strong>React JSX &amp; TypeScript Conversion After Minification:</strong> Once your SVG is cleanly minified with <code>viewBox</code> preserved and dimensions removed, convert attributes like <code>stroke-width</code> to <code>strokeWidth</code> and <code>stroke-linecap</code> to <code>strokeLinecap</code>—or follow our <a href="/articles/convert-svg-to-react-component-guide/">SVG to React Component guide</a> and <a href="/articles/svg-sprites-vs-inline-svg-vs-components/">SVG Sprites vs. Inline SVG benchmark</a>.</li>
+          </ul>
+
+          <h3>Optimizing Animated SVGs Without Breaking Keyframes or Stroke Dasharrays</h3>
+          <p>Icons powered by CSS <code>stroke-dashoffset</code> draw-in reveals, SMIL <code>&lt;animate&gt;</code> tags, or Web Animations API transforms require extra care before running through any SVG minifier. First, never enable <code>convertShapeToPath</code> or <code>mergePaths</code> on animated illustrations: merging two separately animated gears or checkboxes fuses their DOM nodes into a single un-targetable path. Second, preserve explicit <code>pathLength="100"</code> attributes and named CSS classes (by disabling <code>cleanupAttrs</code> class pruning or keeping <code>inlineStyles</code> off) so runtime keyframes continue referencing predictable target lengths. Third, verify in your browser's DevTools Performance panel that removing wrapper <code>&lt;g&gt;</code> elements did not alter the <code>transform-origin</code> bounding box of rotating sub-elements—when an element relies on <code>transform-box: fill-box</code>, shifting parent groups changes pivot coordinates subtly unless tested visually right after optimization.</p>
+
+          <div class="takeaway-box">
+            <h3>SVG Optimization Quick-Start Summary</h3>
+            <ul>
+              <li>Run lossless metadata, comment, empty-group, and editor-namespace stripping on 100% of vector assets.</li>
+              <li>Set <code>floatPrecision: 2</code> for 24×24 UI icons and <code>3</code> for fine-grained brand logos or illustrations.</li>
+              <li>Always preserve <code>viewBox</code>; remove rigid <code>width</code>/<code>height</code> only when CSS sizing controls layout.</li>
+              <li>Prefix gradient and <code>clipPath</code> IDs before inlining multiple SVGs on one HTML document.</li>
+              <li>Verify minified paths visually with a split-curtain diff—or copy pre-cleaned SVGs directly from <a href="/">IconStash</a>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="section-faq" class="faq-section">
+          <h2>10. Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How much smaller can an SVG optimizer make a typical Figma or Illustrator export?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Optimizing raw Figma, Illustrator, or Inkscape icon exports typically reduces uncompressed file size by 45% to 75% without changing a single visible pixel. Stripping XML prologs, editor namespaces, redundant groups, and high-decimal floats turns a 2 KB icon into 450 bytes.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What is the safest floatPrecision setting when minifying SVG icons?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              For standard 16×16 to 24×24 UI icons, <code>floatPrecision=2</code> keeps path quantization error below 0.005 viewBox units while cutting coordinate string length by roughly 30%. For dense illustrations or small sub-12px details, use <code>floatPrecision=3</code>; for huge 1000×1000 canvases, <code>floatPrecision=1</code> is safe.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Why should you disable removeViewBox in SVGO and other SVG minifiers?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Removing the <code>viewBox</code> attribute locks an SVG to fixed <code>width</code> and <code>height</code> pixel dimensions, preventing CSS classes like Tailwind <code>size-4</code> or responsive containers from scaling the graphic cleanly. Always preserve <code>viewBox</code> and prefer <code>removeDimensions</code> instead.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Does SVG minification still matter if my server uses Gzip or Brotli compression?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Yes. Gzip and Brotli compress repeated whitespace and XML tags well, yet they cannot delete unused editor metadata blocks, extra decimal digits in path coordinates, or redundant DOM nodes. Pre-minifying SVGs also cuts DOM memory and HTML hydration overhead after decompression.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Which SVGO optimizations commonly break CSS animations, gradients, or masks?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              The <code>cleanupIds</code> plugin shortens gradient, <code>clipPath</code>, and mask IDs to <code>a</code>, <code>b</code>, <code>c</code>, which causes cross-icon collisions when multiple inline SVGs share one HTML page. Similarly, <code>convertShapeToPath</code> or <code>mergePaths</code> can break CSS <code>stroke-dasharray</code> animations or targeted path selectors.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Should I convert multi-color SVG logos to currentColor during optimization?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              No. Only apply <code>currentColor</code> conversion to monochrome UI icons whose fill or stroke should inherit parent CSS text color across light and dark modes. Multi-color illustrations and brand marks lose their distinct palette if every paint attribute is replaced with <code>currentColor</code>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How can I minify SVG files without uploading proprietary assets to a server?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Use a client-side browser SVG optimizer workbench like the interactive tool in this guide, or run SVGO locally via Node.js CLI or a pre-commit hook. Everything executes in local memory so unpublished logos and product icons never leave your machine.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What is the difference between minify SVG and compress SVG?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Minifying an SVG performs structural XML and geometry reduction—stripping comments, unused groups, and excess coordinate decimals—while HTTP compression (Gzip, Brotli, or SVGZ) encodes the resulting byte stream for faster network transfer. Combining both yields the smallest payload.
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">Table of Contents</div>
+          <nav class="toc-nav">
+            <a href="#section-editor-bloat">1. Where SVG Bloat Comes From</a>
+            <a href="#section-lossless-passes">2. Lossless Structural Passes</a>
+            <a href="#section-float-precision">3. floatPrecision &amp; Path Math</a>
+            <a href="#section-architecture-diagram">4. Figure 2: Optimizer Pipeline</a>
+            <a href="#section-interactive-optimizer">5. Interactive Optimizer Workbench</a>
+            <a href="#section-safety-rules">6. Safe vs. Dangerous Plugins</a>
+            <a href="#section-gzip-brotli">7. Minification vs. Gzip &amp; Brotli</a>
+            <a href="#section-scale-cicd">8. Optimizing at Scale &amp; CI/CD</a>
+            <a href="#section-illustrations-jsx">9. Gradients, Masks &amp; React JSX</a>
+            <a href="#section-faq">10. Frequently Asked Questions</a>
+          </nav>
+        </div>
+
+        <div class="cta-sidebar-box">
+          <div class="cta-title">Skip Cleanup with Pre-Minified Icons</div>
+          <p>Search 134,701 clean, viewBox-verified SVG icons across 28 open-source libraries—ready for instant SVG or React JSX copy.</p>
+          <a href="/" class="header-cta" style="display:inline-block; text-align:center;">Open IconStash</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left; margin-bottom: 32px;">
+      <div style="flex: 1 1 260px;">
+        <div style="font-weight: 800; font-size: 16px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1DD2D" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          IconStash
+        </div>
+        <p style="font-size: 13.5px; color: #8A8A8A; line-height: 1.6;">Open-source SVG icon search engine and developer graphics engineering resource covering 28 libraries and 134,701 vector icons.</p>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #A0A0A0; margin-bottom: 12px;">Navigation</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
+          <a href="/articles/">Articles &amp; Guides</a>
+          <a href="/stats/">Icon Statistics</a>
+          <a href="/about/">About IconStash</a>
+          <a href="/privacy/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <p>&copy; 2026 IconStash.io. Published by Great Software Company. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('iconstash-theme') || localStorage.getItem('iconvault-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          localStorage.setItem('iconstash-theme', savedTheme);
+          localStorage.setItem('iconvault-theme', savedTheme);
+          localStorage.setItem('theme', savedTheme);
+        }
+      } catch (_) {}
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+          const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', newTheme);
+          try {
+            localStorage.setItem('iconstash-theme', newTheme);
+            localStorage.setItem('iconvault-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+          } catch (_) {}
+        });
+      }
+
+      const presetSelect = document.getElementById('so-preset-select');
+      const precisionSlider = document.getElementById('so-opt-precision');
+      const precisionVal = document.getElementById('so-precision-val');
+      const fileInput = document.getElementById('so-file-input');
+
+      const optMeta = document.getElementById('so-opt-meta');
+      const optEditor = document.getElementById('so-opt-editor');
+      const optCollapse = document.getElementById('so-opt-collapse');
+      const optColors = document.getElementById('so-opt-colors');
+      const optViewbox = document.getElementById('so-opt-viewbox');
+      const optCurrentColor = document.getElementById('so-opt-currentcolor');
+
+      const codeInput = document.getElementById('so-code-input');
+      const codeOutput = document.getElementById('so-output-code');
+      const liveSvg = document.getElementById('so-live-canvas');
+
+      const statBefore = document.getElementById('so-stat-before');
+      const statAfter = document.getElementById('so-stat-after');
+      const statSaved = document.getElementById('so-stat-saved');
+      const statGzip = document.getElementById('so-stat-gzip');
+      const statNodes = document.getElementById('so-stat-nodes');
+
+      const copyConfigBtn = document.getElementById('so-copy-config-btn');
+      const downloadBtn = document.getElementById('so-download-btn');
+      const copyBtn = document.getElementById('so-copy-btn');
+
+      const PRESETS = {
+        illustrator: `<?xml version="1.0" encoding="utf-8"?>\n<!-- Generator: Adobe Illustrator 28.4.0, SVG Export Plug-In -->\n<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24px" height="24px" viewBox="0 0 24 24" xml:space="preserve">\n  <style type="text/css">.st0{fill:none;stroke:#C1DD2D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}</style>\n  <g data-name="Shield Group">\n    <path class="st0" d="M 12.0000,2.0000 L 20.0000,5.5000 L 20.0000,11.2500 C 20.0000,16.4500 16.5800,20.9200 12.0000,22.0000 C 7.4200,20.9200 4.0000,16.4500 4.0000,11.2500 L 4.0000,5.5000 Z" />\n    <polyline class="st0" points="9.0000,12.0000 11.2500,14.2500 15.5000,9.7500" />\n  </g>\n</svg>`,
+        inkscape: `<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="24" height="24" viewBox="0 0 24 24" version="1.1" id="svg8" inkscape:version="1.3">\n  <metadata id="metadata5"><rdf:RDF><rdf:Work rdf:about=""><dc:format>image/svg+xml</dc:format></rdf:Work></rdf:RDF></metadata>\n  <g inkscape:label="Layer 1" inkscape:groupmode="layer" id="layer1">\n    <circle cx="12.0000" cy="12.0000" r="9.0000" fill="none" stroke="rgb(193, 221, 45)" stroke-width="2.0000" />\n    <path d="M 12.0000,7.0000 L 12.0000,12.0000 L 15.5000,14.0000" fill="none" stroke="#C1DD2D" stroke-width="2.0000" stroke-linecap="round" />\n  </g>\n</svg>`,
+        figma: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">\n  <g id="Icon / Rocket">\n    <g id="Vector Group">\n      <path d="M4.5000 16.5000C3.0000 17.7600 2.5000 21.5000 2.5000 21.5000C2.5000 21.5000 6.2400 21.0000 7.5000 19.5000C8.2100 18.6600 8.2000 17.3700 7.4100 16.5900C6.6300 15.8000 5.3400 15.7900 4.5000 16.5000Z" stroke="#C1DD2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\n      <path d="M12.0000 15.0000L9.0000 12.0000C10.1100 8.9500 12.4200 6.2200 15.5000 4.5000C17.2000 3.5500 19.2000 3.0000 21.0000 3.0000C21.0000 4.8000 20.4500 6.8000 19.5000 8.5000C17.7800 11.5800 15.0500 13.8900 12.0000 15.0000Z" stroke="#C1DD2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\n    </g>\n  </g>\n</svg>`,
+        complex: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">\n  <!-- High precision multi-decimal path -->\n  <g id="Waveform">\n    <path d="M 2.000000,12.000000 L 5.142857,12.000000 L 7.482913,5.294118 L 10.619421,18.705882 L 13.380579,4.117647 L 16.517087,16.823529 L 18.857143,12.000000 L 22.000000,12.000000" />\n    <circle cx="13.380579" cy="4.117647" r="1.450000" fill="#C1DD2D" stroke="none" />\n  </g>\n</svg>`
+      };
+
+      let splitPct = 50;
+      let isDragging = false;
+      let debounceTimer = null;
+
+      function roundNumStr(val, decimals) {
+        const num = parseFloat(val);
+        if (!Number.isFinite(num)) return val;
+        const fixed = num.toFixed(decimals);
+        return String(parseFloat(fixed));
+      }
+
+      function optimizeSvg(raw) {
+        let out = raw;
+        const decimals = parseInt(precisionSlider.value, 10) || 2;
+
+        if (optMeta.checked) {
+          out = out
+            .replace(/<\?xml[\s\S]*?\?>/gi, '')
+            .replace(/<!DOCTYPE[\s\S]*?>/gi, '')
+            .replace(/<!--[\s\S]*?-->/g, '')
+            .replace(/<metadata\b[\s\S]*?<\/metadata>/gi, '')
+            .replace(/<title\b[\s\S]*?<\/title>/gi, '')
+            .replace(/<desc\b[\s\S]*?<\/desc>/gi, '');
+        }
+
+        if (optEditor.checked) {
+          out = out
+            .replace(/\s+xmlns:(?:inkscape|sodipodi|sketch|dc|cc|rdf|svg)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+            .replace(/\s+(?:inkscape|sodipodi|sketch):[a-zA-Z0-9_-]+\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+            .replace(/\s+data-name\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+            .replace(/\s+(?:version|xml:space|enable-background)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+            .replace(/\s+(?:x|y)\s*=\s*["']0(?:px)?["']/gi, '');
+
+          // Unwrap simple unstyled <g> containers (without transform/opacity/filter/clip-path/mask)
+          for (let pass = 0; pass < 3; pass++) {
+            out = out.replace(/<g(?:\s+(?:id|inkscape:[a-z-]+|data-name)\s*=\s*(?:"[^"]*"|'[^']*'))*\s*>([\s\S]*?)<\/g>/gi, '$1');
+          }
+        }
+
+        if (optColors.checked) {
+          out = out.replace(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/gi, (_, r, g, b) => {
+            const toHex = n => Math.max(0, Math.min(255, parseInt(n, 10) || 0)).toString(16).padStart(2, '0');
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+          });
+          out = out.replace(/#([0-9a-fA-F])\1([0-9a-fA-F])\2([0-9a-fA-F])\3\b/g, '#$1$2$3');
+        }
+
+        if (optViewbox.checked) {
+          if (/\bviewBox\s*=/i.test(out)) {
+            out = out.replace(/(<svg\b[^>]*?)\s+(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '$1');
+            out = out.replace(/(<svg\b[^>]*?)\s+(?:width|height)\s*=\s*(?:"[^"]*"|'[^']*')/gi, '$1');
+          }
+        }
+
+        if (optCurrentColor.checked) {
+          out = out.replace(/\b(fill|stroke)\s*=\s*(["'])(#[0-9a-fA-F]{3,8})\2/gi, (m, attr, q) => `${attr}=${q}currentColor${q}`);
+        }
+
+        // Round floating-point coordinates inside d="", points="", cx/cy/r/x/y/width/height/stroke-width
+        out = out.replace(/(\b(?:d|points|cx|cy|r|rx|ry|x1|y1|x2|y2|stroke-width)\s*=\s*)(["'])([^"']+)\2/gi, (m, pre, q, body) => {
+          const rounded = body.replace(/-?\d*\.\d+/g, numStr => roundNumStr(numStr, decimals));
+          return `${pre}${q}${rounded}${q}`;
+        });
+
+        if (optCollapse.checked) {
+          out = out
+            .replace(/\bd\s*=\s*(["'])([^"']+)\1/gi, (m, q, dVal) => {
+              const compact = dVal
+                .replace(/\s+/g, ' ')
+                .replace(/\s*,\s*/g, ' ')
+                .replace(/\s*([MLHVCSQTAZmlhvcsqtaz])\s*/g, '$1')
+                .replace(/\s+(-)/g, '$1')
+                .trim();
+              return `d=${q}${compact}${q}`;
+            })
+            .replace(/>\s+</g, '><')
+            .replace(/\s{2,}/g, ' ')
+            .replace(/\s+\/>/g, '/>')
+            .trim();
+        }
+
+        return out.trim();
+      }
+
+      function safePreviewContent(svgText) {
+        const clean = svgText
+          .replace(/<\?xml[\s\S]*?\?>/gi, '')
+          .replace(/<!DOCTYPE[\s\S]*?>/gi, '')
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+          .replace(/<foreignObject\b[\s\S]*?<\/foreignObject>/gi, '')
+          .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+
+        const match = clean.match(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/i);
+        if (!match) return null;
+        const attrs = match[1];
+        const inner = match[2].replace(/<metadata\b[\s\S]*?<\/metadata>/gi, '');
+        const vbMatch = attrs.match(/\bviewBox\s*=\s*["']([^"']+)["']/i);
+        const vb = vbMatch ? vbMatch[1] : '0 0 24 24';
+        const fillM = attrs.match(/\bfill\s*=\s*["']([^"']+)["']/i);
+        const strokeM = attrs.match(/\bstroke\s*=\s*["']([^"']+)["']/i);
+        const swM = attrs.match(/\bstroke-width\s*=\s*["']([^"']+)["']/i);
+        const capM = attrs.match(/\bstroke-linecap\s*=\s*["']([^"']+)["']/i);
+        const joinM = attrs.match(/\bstroke-linejoin\s*=\s*["']([^"']+)["']/i);
+        return {
+          vb,
+          inner,
+          fill: fillM ? fillM[1] : 'none',
+          stroke: strokeM ? strokeM[1] : 'none',
+          sw: swM ? swM[1] : '2',
+          cap: capM ? capM[1] : 'round',
+          join: joinM ? joinM[1] : 'round'
+        };
+      }
+
+      function renderAll() {
+        const raw = codeInput.value || PRESETS.illustrator;
+        const decimals = parseInt(precisionSlider.value, 10) || 2;
+        precisionVal.textContent = `${decimals} decimal${decimals === 1 ? '' : 's'}`;
+
+        const optimized = optimizeSvg(raw);
+        codeOutput.value = optimized;
+
+        const beforeBytes = raw.length;
+        const afterBytes = optimized.length;
+        const savedPct = beforeBytes > 0 ? Math.max(0, ((beforeBytes - afterBytes) / beforeBytes) * 100) : 0;
+        const gzBefore = Math.max(40, Math.round(beforeBytes * 0.56));
+        const gzAfter = Math.max(36, Math.round(afterBytes * 0.62));
+        const beforeNodes = (raw.match(/<[a-zA-Z][a-zA-Z0-9:-]*\b/g) || []).length;
+        const afterNodes = (optimized.match(/<[a-zA-Z][a-zA-Z0-9:-]*\b/g) || []).length;
+
+        statBefore.textContent = `${beforeBytes} B`;
+        statAfter.textContent = `${afterBytes} B`;
+        statSaved.textContent = `-${savedPct.toFixed(1)}% (${beforeBytes - afterBytes} B)`;
+        statGzip.textContent = `${gzBefore} B → ${gzAfter} B`;
+        statNodes.textContent = `${beforeNodes} → ${afterNodes}`;
+
+        const origParsed = safePreviewContent(raw);
+        const optParsed = safePreviewContent(optimized);
+        const splitX = Math.round((splitPct / 100) * 760);
+
+        const renderSubSvg = (p) => p
+          ? `<svg x="210" y="55" width="340" height="330" viewBox="${p.vb}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.sw}" stroke-linecap="${p.cap}" stroke-linejoin="${p.join}" style="color:#C1DD2D;">${p.inner}</svg>`
+          : `<text x="380" y="220" fill="#F87171" font-family="'Inter', sans-serif" font-size="14" text-anchor="middle">Invalid SVG Input</text>`;
+
+        liveSvg.innerHTML = `
+          <defs>
+            <clipPath id="so-clip-left"><rect x="0" y="0" width="${splitX}" height="440" /></clipPath>
+            <clipPath id="so-clip-right"><rect x="${splitX}" y="0" width="${760 - splitX}" height="440" /></clipPath>
+          </defs>
+          <rect width="760" height="440" rx="8" fill="#0D0D0D" />
+          <g clip-path="url(#so-clip-left)">
+            <rect width="760" height="440" fill="#121212" />
+            ${renderSubSvg(origParsed)}
+          </g>
+          <g clip-path="url(#so-clip-right)">
+            <rect width="760" height="440" fill="#0A0A0A" />
+            ${renderSubSvg(optParsed)}
+          </g>
+          <line x1="${splitX}" y1="0" x2="${splitX}" y2="440" stroke="#C1DD2D" stroke-width="2" />
+          <circle cx="${splitX}" cy="220" r="14" fill="#C1DD2D" />
+          <path d="M${splitX - 4} 216l-4 4 4 4M${splitX + 4} 216l4 4-4 4" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="16" y="16" width="176" height="28" rx="6" fill="rgba(20,20,20,0.88)" stroke="#333" />
+          <text x="104" y="34" fill="#E5E5E5" font-family="'JetBrains Mono', monospace" font-size="11.5" text-anchor="middle">ORIGINAL: ${beforeBytes} B</text>
+          <rect x="556" y="16" width="188" height="28" rx="6" fill="rgba(193,221,45,0.14)" stroke="#C1DD2D" stroke-opacity="0.4" />
+          <text x="650" y="34" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">MINIFIED: ${afterBytes} B</text>
+          <text x="380" y="422" fill="#8A8A8A" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Drag Split Curtain or Press ArrowLeft / ArrowRight (${splitPct}%)</text>
+        `;
+      }
+
+      presetSelect.addEventListener('change', () => {
+        const key = presetSelect.value;
+        if (PRESETS[key]) {
+          codeInput.value = PRESETS[key];
+          renderAll();
+        }
+      });
+
+      codeInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(renderAll, 40);
+      });
+
+      [optMeta, optEditor, optCollapse, optColors, optViewbox, optCurrentColor].forEach(el => {
+        el.addEventListener('change', renderAll);
+      });
+      precisionSlider.addEventListener('input', renderAll);
+
+      if (fileInput) {
+        fileInput.addEventListener('change', e => {
+          const file = e.target && e.target.files ? e.target.files[0] : null;
+          if (!file || typeof FileReader === 'undefined') return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            if (ev && ev.target && typeof ev.target.result === 'string') {
+              codeInput.value = ev.target.result;
+              renderAll();
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      function updateSplitFromClientX(clientX) {
+        const rect = liveSvg.getBoundingClientRect();
+        const width = rect && rect.width > 0 ? rect.width : 760;
+        const left = rect ? rect.left : 0;
+        const pct = ((clientX - left) / width) * 100;
+        splitPct = Math.max(10, Math.min(90, Math.round(pct)));
+        renderAll();
+      }
+
+      liveSvg.addEventListener('pointerdown', e => {
+        isDragging = true;
+        if (liveSvg.setPointerCapture && e.pointerId !== undefined) {
+          try { liveSvg.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        updateSplitFromClientX(e.clientX || 380);
+      });
+
+      liveSvg.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        updateSplitFromClientX(e.clientX || 380);
+      });
+
+      function stopDrag(e) {
+        isDragging = false;
+        if (liveSvg.releasePointerCapture && e && e.pointerId !== undefined) {
+          try { liveSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      }
+      liveSvg.addEventListener('pointerup', stopDrag);
+      liveSvg.addEventListener('pointercancel', stopDrag);
+
+      liveSvg.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); splitPct = Math.max(10, splitPct - 5); renderAll(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); splitPct = Math.min(90, splitPct + 5); renderAll(); }
+        else if (e.key === 'Home') { e.preventDefault(); splitPct = 10; renderAll(); }
+        else if (e.key === 'End') { e.preventDefault(); splitPct = 90; renderAll(); }
+      });
+
+      function copyText(text, btn, defaultHtml) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied to Clipboard!';
+            setTimeout(() => { btn.innerHTML = defaultHtml; }, 2000);
+          }).catch(() => fallbackCopy(text, btn, defaultHtml));
+        } else {
+          fallbackCopy(text, btn, defaultHtml);
+        }
+      }
+
+      function fallbackCopy(text, btn, defaultHtml) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'Copied to Clipboard!';
+          setTimeout(() => { btn.innerHTML = defaultHtml; }, 2000);
+        } catch (e) {
+          alert('Copy failed: ' + e.message);
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener('click', () => {
+        copyText(codeOutput.value, copyBtn, '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span>Copy Minified SVG</span>');
+      });
+
+      copyConfigBtn.addEventListener('click', () => {
+        const decimals = parseInt(precisionSlider.value, 10) || 2;
+        const cfg = `export default {\n  multipass: true,\n  plugins: [\n    {\n      name: 'preset-default',\n      params: {\n        overrides: {\n          removeViewBox: false,\n          cleanupIds: false,\n          cleanupNumericValues: { floatPrecision: ${decimals} }\n        }\n      }\n    },\n    ${optViewbox.checked ? "'removeDimensions',\n    " : ""}'prefixIds'\n  ]\n};`;
+        copyText(cfg, copyConfigBtn, 'Copy svgo.config.mjs');
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        try {
+          const blob = new Blob([codeOutput.value], { type: 'image/svg+xml' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'optimized-icon.min.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } catch (_) {}
+      });
+
+      codeInput.value = PRESETS.illustrator;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

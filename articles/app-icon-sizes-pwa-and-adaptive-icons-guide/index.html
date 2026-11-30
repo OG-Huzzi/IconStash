@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>App Icon Sizes 2026: iOS, Android &amp; PWA Guide | IconStash</title>
+  <meta name="description" content="2026 app icon sizes guide for iOS 1024px, Android 108dp adaptive &amp; monochrome layers, and PWA 192/512px maskable icons with safe-zone simulator.">
+  <meta name="keywords" content="app icon sizes, ios app icon sizes, android adaptive icon, pwa icon sizes, maskable icon, android monochrome icon, xcode appiconset, manifest json icons">
+  <meta property="og:title" content="App Icon Sizes Complete Guide (2026): iOS, Android Adaptive, Monochrome &amp; PWA Maskable Icons">
+  <meta property="og:description" content="2026 app icon sizes guide for iOS 1024px, Android 108dp adaptive &amp; monochrome layers, and PWA 192/512px maskable icons with safe-zone simulator.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://iconstash.io/articles/app-icon-sizes-pwa-and-adaptive-icons-guide/">
+  <meta property="og:image" content="https://iconstash.io/assets/articles/app-icon-sizes-pwa-and-adaptive-icons-guide.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:site_name" content="IconStash">
+  <meta property="article:published_time" content="2026-11-30T00:00:00Z">
+  <meta property="article:modified_time" content="2026-11-30T00:00:00Z">
+  <meta property="article:author" content="Jouni Flemming">
+  <meta property="article:section" content="Mobile &amp; PWA Icon Systems">
+  <meta property="article:tag" content="App Icon Sizes">
+  <meta property="article:tag" content="Android Adaptive Icon">
+  <meta property="article:tag" content="PWA Maskable Icon">
+  <meta property="article:tag" content="iOS App Icons">
+  <meta property="article:tag" content="Design Systems">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="App Icon Sizes Complete Guide (2026): iOS, Android Adaptive, Monochrome &amp; PWA Maskable Icons">
+  <meta name="twitter:description" content="2026 app icon sizes guide for iOS 1024px, Android 108dp adaptive &amp; monochrome layers, and PWA 192/512px maskable icons with safe-zone simulator.">
+  <meta name="twitter:image" content="https://iconstash.io/assets/articles/app-icon-sizes-pwa-and-adaptive-icons-guide.jpg">
+  <link rel="canonical" href="https://iconstash.io/articles/app-icon-sizes-pwa-and-adaptive-icons-guide/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "App Icon Sizes Complete Guide (2026): iOS, Android Adaptive, Monochrome & PWA Maskable Icons",
+      "description": "2026 app icon sizes guide for iOS 1024px, Android 108dp adaptive & monochrome layers, and PWA 192/512px maskable icons with safe-zone simulator.",
+      "image": "https://iconstash.io/assets/articles/app-icon-sizes-pwa-and-adaptive-icons-guide.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Jouni Flemming",
+        "url": "https://iconstash.io/about/",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Great Software Company",
+          "url": "https://greatsoftwarecompany.com"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IconStash",
+        "url": "https://iconstash.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://iconstash.io/logo.png"
+        },
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Great Software Company",
+          "url": "https://greatsoftwarecompany.com"
+        }
+      },
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://iconstash.io/articles/app-icon-sizes-pwa-and-adaptive-icons-guide/",
+      "inLanguage": "en-US",
+      "wordCount": 4033,
+      "articleSection": "Mobile & PWA Icon Systems",
+      "keywords": [
+        "app icon sizes",
+        "ios app icon sizes",
+        "android adaptive icon",
+        "pwa icon sizes",
+        "maskable icon",
+        "android monochrome icon",
+        "xcode appiconset",
+        "manifest json icons"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "IconStash",
+          "item": "https://iconstash.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://iconstash.io/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "App Icon Sizes Complete Guide (2026)",
+          "item": "https://iconstash.io/articles/app-icon-sizes-pwa-and-adaptive-icons-guide/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What app icon sizes are required for iOS in Xcode in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern Xcode Asset Catalogs use Single Size mode requiring a single 1024x1024px opaque PNG (without transparency or rounded corners) for Light, Dark, and Tinted variants. Apple automatically downscales 1024x1024 to 180px, 167px, 152px, 120px, and Settings sizes unless custom per-size overrides are supplied."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the exact dimensions and safe zone for an Android adaptive icon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android adaptive icons use a 108x108 dp master canvas (432x432 px at xxxhdpi) split into opaque background and transparent foreground layers. The central 66x66 dp circle (61.1% of canvas width) is the guaranteed safe zone never clipped by OEM launcher masks, with 72x72 dp as the legacy keyline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What PWA icon sizes are mandatory for Chrome and Lighthouse installability?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every installable Progressive Web App requires at least a 192x192px and a 512x512px PNG icon declared inside manifest.json. To pass the Lighthouse maskable-icon audit without clipping or white borders, declare separate entries for purpose 'any' and purpose 'maskable'."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How large is the safe zone for a PWA maskable icon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per the W3C Web App Manifest specification, the maskable icon safe zone is a centered circle with a diameter equal to 80% of the icon width (radius = 40% of width). Keep all critical logo artwork inside that central 80% circle and extend solid background color to 100%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does App Store Connect reject iOS app icons with an alpha channel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple requires the standard iOS App Store icon (Light appearance) to be fully opaque RGB without an alpha channel or transparent corners so iOS can apply its continuous squircle mask cleanly without dark artifacts. Only Dark and Tinted layered variants support transparent foreground cutouts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should you never combine 'any maskable' in a single PWA manifest icon entry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Setting 'purpose': 'any maskable' forces browsers to reuse a full-bleed square maskable asset inside unmasked contexts like desktop browser tabs and macOS docks, making the logo look shrunk or boxed-in. Separating distinct 'any' and 'maskable' PNG files keeps both surfaces crisp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Android 13+ monochrome themed icons work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android 13 and newer let launchers tint app icons to match Material You wallpaper palettes when res/mipmap-anydpi-v26/ic_launcher.xml declares a monochrome layer. Supply a single-color VectorDrawable XML inside the same 66x66 dp safe zone with zero background fill."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a single SVG file for iOS, Android, and PWA app icons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep a clean master SVG as your single source of truth, then compile platform deliverables from it: export opaque 1024x1024 PNGs for Xcode, Android VectorDrawable XML or xxxhdpi PNG layers for Google Play, and 192px/512px PNGs alongside an SVG browser favicon for your web manifest."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html body { overflow-y: auto; overflow-x: hidden; height: auto; min-height: 100%; background: #0A0A0A; color: #F2F2F2; font: 400 17px/1.8 "Inter", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    html body a { color: #C1DD2D; text-decoration: none; transition: color 150ms ease; }
+    html body a:hover { color: #D2ED3E; }
+    ::selection { background: rgba(193,221,45,0.25); color: #fff; }
+    html body svg { max-width: 100%; display: inline-block; vertical-align: middle; width: auto; height: auto; stroke: initial; fill: initial; stroke-width: initial; stroke-linecap: initial; stroke-linejoin: initial; }
+
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(10,10,10,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid #1F1F1F; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    .site-header .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: #F2F2F2; flex-shrink: 0; white-space: nowrap; }
+    html body .site-header .logo svg { width: 24px; height: 24px; color: #C1DD2D; flex-shrink: 0; }
+    .site-header nav { display: flex; gap: 24px; align-items: center; }
+    html body .site-header nav a { color: #B0B0B0; font-size: 14px; font-weight: 500; }
+    html body .site-header nav a:hover { color: #F2F2F2; }
+    .header-cta { background: #C1DD2D; color: #0A0A0A !important; font-weight: 700; padding: 7px 16px; border-radius: 6px; font-size: 13px; transition: background 150ms ease; white-space: nowrap; }
+    .header-cta:hover { background: #D2ED3E; }
+    .theme-toggle-btn { background: #1A1A1A; border: 1px solid #2E2E2E; color: #B0B0B0; width: 34px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 150ms ease; flex-shrink: 0; }
+    .theme-toggle-btn:hover { color: #F2F2F2; border-color: #444; }
+    html body .theme-toggle-btn svg { width: 18px; height: 18px; }
+
+    .page-container { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; margin-bottom: 24px; flex-wrap: wrap; }
+    html body .breadcrumb a { color: #999; }
+    html body .breadcrumb a:hover { color: #C1DD2D; }
+    .breadcrumb .sep { color: #444; }
+    .breadcrumb .current { color: #C1DD2D; font-weight: 500; }
+
+    .article-hero { margin-bottom: 40px; border-bottom: 1px solid #1F1F1F; padding-bottom: 32px; }
+    .article-hero .tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #C1DD2D; background: rgba(193,221,45,0.08); border: 1px solid rgba(193,221,45,0.2); padding: 4px 10px; border-radius: 4px; margin-bottom: 16px; }
+    html body .article-hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.2; color: #FFFFFF; letter-spacing: -0.03em; margin-bottom: 16px; max-width: 1040px; }
+    .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px; color: #8A8A8A; }
+    html body .article-meta a { color: #C1DD2D; font-weight: 600; }
+    html body .article-meta a:hover { color: #D2ED3E; }
+
+    .article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+    .article-main { min-width: 0; }
+    @media (max-width: 980px) { .article-layout { grid-template-columns: 1fr; } .article-sidebar { position: static; } }
+    @media (max-width: 768px) {
+      .site-header { padding: 0 16px; }
+      .site-header nav { gap: 10px; }
+      .site-header nav a:not(.header-cta) { display: none; }
+      .header-cta { padding: 6px 12px; font-size: 12.5px; }
+      .page-container { padding: 20px 16px 64px; }
+      .interactive-sandbox { padding: 16px; }
+      .preview-stage-container { padding: 12px; min-height: 260px; }
+    }
+
+    .featured-summary { background: #121212; border: 1px solid #242424; border-left: 4px solid #C1DD2D; border-radius: 8px; padding: 24px 28px; margin-bottom: 36px; }
+    html body .featured-summary p { font-size: 17px; line-height: 1.7; color: #E5E5E5; margin-bottom: 14px; }
+    .featured-summary ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .featured-summary li { position: relative; padding-left: 20px; font-size: 15px; color: #C4C4C4; line-height: 1.6; }
+    .featured-summary li::before { content: "•"; position: absolute; left: 0; color: #C1DD2D; font-size: 20px; line-height: 1; top: 2px; }
+
+    .article-figure { margin: 32px 0 40px; text-align: center; }
+    html body .article-figure img, html body .article-figure svg { border-radius: 8px; border: 1px solid #242424; width: 100%; height: auto; display: block; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .article-figure figcaption { margin-top: 12px; font-size: 13.5px; color: #949494; line-height: 1.5; font-style: italic; }
+
+    html body .article-main h2 { font-size: 28px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; margin: 48px 0 20px; padding-top: 24px; border-top: 1px solid #1C1C1C; line-height: 1.3; }
+    html body .article-main h3 { font-size: 21px; font-weight: 700; color: #F2F2F2; letter-spacing: -0.01em; margin: 32px 0 16px; line-height: 1.35; }
+    html body .article-main h4 { font-size: 17px; font-weight: 600; color: #DDD; margin: 24px 0 12px; line-height: 1.4; }
+    html body .article-main p { margin-bottom: 20px; color: #C8C8C8; font-size: 16.5px; line-height: 1.8; }
+    html body .article-main p strong { color: #FFFFFF; font-weight: 600; }
+    html body .article-main ul, html body .article-main ol { margin: 0 0 24px 24px; color: #C8C8C8; font-size: 16px; line-height: 1.75; }
+    html body .article-main li { margin-bottom: 8px; }
+
+    pre { background: #111111; border: 1px solid #222222; border-radius: 8px; padding: 20px; overflow-x: auto; margin: 24px 0 32px; font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.65; color: #E5E5E5; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 14px; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; color: #C1DD2D; }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .formula-card { background: #121212; border: 1px solid #242424; border-left: 3px solid #C1DD2D; border-radius: 6px; padding: 20px 24px; margin: 24px 0 28px; }
+    .formula-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #C1DD2D; margin-bottom: 8px; }
+    .formula-body { font-family: "JetBrains Mono", monospace; font-size: 15.5px; font-weight: 600; color: #FFFFFF; margin-bottom: 8px; overflow-x: auto; padding: 4px 0; }
+    .formula-desc { font-size: 14px; color: #A3A3A3; line-height: 1.6; }
+
+    .table-container { width: 100%; overflow-x: auto; margin: 28px 0 36px; border: 1px solid #222; border-radius: 8px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 14.5px; text-align: left; }
+    .data-table th { background: #141414; color: #FFF; font-weight: 700; padding: 14px 18px; border-bottom: 1px solid #242424; white-space: nowrap; }
+    .data-table td { padding: 14px 18px; border-bottom: 1px solid #1A1A1A; color: #B8B8B8; vertical-align: top; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .interactive-sandbox { background: #121212; border: 1px solid #262626; border-radius: 10px; padding: 24px; margin: 36px 0 44px; box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
+    .sandbox-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #242424; padding-bottom: 16px; margin-bottom: 20px; }
+    .sandbox-title { font-size: 18px; font-weight: 800; color: #FFF; display: flex; align-items: center; gap: 8px; }
+    html body .sandbox-title svg { width: 20px; height: 20px; }
+    .sandbox-badge { font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(193,221,45,0.12); color: #C1DD2D; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(193,221,45,0.25); }
+    .sandbox-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .control-row { display: flex; flex-direction: column; gap: 6px; }
+    .control-row label { font-size: 12.5px; font-weight: 600; color: #A3A3A3; }
+    html body .control-select, html body .control-input { background: #1A1A1A; border: 1px solid #333; border-radius: 6px; color: #FFF; padding: 8px 12px; font-size: 13.5px; outline: none; font-family: inherit; width: 100%; }
+    html body .control-select:focus, html body .control-input:focus { border-color: #C1DD2D; }
+    .checkbox-row { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 16px; align-items: center; }
+    .checkbox-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #D4D4D4; cursor: pointer; }
+    .checkbox-pill input[type="checkbox"] { width: 16px; height: 16px; min-height: 16px; accent-color: #C1DD2D; cursor: pointer; }
+
+    html body button.secondary-btn { background: #1E1E1E; border: 1px solid #383838; color: #F2F2F2; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 150ms ease; }
+    html body button.secondary-btn:hover { border-color: #C1DD2D; color: #C1DD2D; }
+
+    .preview-stage-container { background: #0D0D0D; border: 1px solid #222; border-radius: 8px; padding: 16px; display: flex; justify-content: center; align-items: center; position: relative; min-height: 440px; user-select: none; touch-action: none; margin-top: 12px; }
+    html body .preview-stage-container svg { width: 100%; max-width: 760px; height: auto; display: block; touch-action: none; cursor: grab; }
+    html body .preview-stage-container svg:active { cursor: grabbing; }
+
+    .stats-readout-box { background: #161616; border: 1px solid #262626; border-radius: 8px; padding: 14px 18px; margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; text-transform: uppercase; color: #8A8A8A; font-weight: 600; }
+    .stat-val { font-size: 14.5px; font-weight: 800; color: #FFF; font-family: "JetBrains Mono", monospace; }
+    .stat-val.highlight { color: #C1DD2D; }
+    .stat-val.danger { color: #F87171; }
+
+    .action-btn-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+    html body button.copy-btn { background: #C1DD2D; color: #0A0A0A; border: none; padding: 9px 20px; border-radius: 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 150ms ease; }
+    html body button.copy-btn:hover { background: #D2ED3E; }
+    html body button.copy-btn svg { width: 16px; height: 16px; }
+
+    .article-sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 24px; }
+    .sidebar-card { background: #121212; border: 1px solid #222; border-radius: 8px; padding: 20px; }
+    .sidebar-title { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C1DD2D; margin-bottom: 14px; }
+    .toc-nav { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    html body .toc-nav a { color: #A0A0A0; display: block; line-height: 1.4; padding: 2px 0; }
+    html body .toc-nav a:hover { color: #C1DD2D; }
+    .cta-sidebar-box { background: rgba(193,221,45,0.06); border: 1px solid rgba(193,221,45,0.25); border-radius: 8px; padding: 18px; text-align: left; }
+    .cta-sidebar-box .cta-title { font-size: 15px; color: #C1DD2D; margin-bottom: 8px; font-weight: 700; }
+    html body .cta-sidebar-box p { font-size: 13px; color: #C4C4C4; line-height: 1.5; margin-bottom: 12px; }
+
+    .takeaway-box { background: #121212; border: 1px solid #242424; border-radius: 8px; padding: 24px 28px; margin: 36px 0; }
+    html body .article-main .takeaway-box h3 { color: #C1DD2D; font-size: 19px; margin-top: 0; margin-bottom: 14px; }
+    .takeaway-box ul { margin-bottom: 0; }
+
+    .warning-box { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25); border-left: 4px solid #EF4444; border-radius: 6px; padding: 18px 22px; margin: 28px 0; }
+    .warning-box .warning-title { color: #F87171; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    html body .article-main .warning-box p { color: #E5E5E5; margin-bottom: 0; font-size: 14.5px; }
+
+    .faq-section { margin-top: 56px; padding-top: 32px; border-top: 1px solid #222; }
+    .faq-item { border: 1px solid #222; border-radius: 8px; margin-bottom: 14px; background: #121212; overflow: hidden; }
+    .faq-question { padding: 18px 22px; font-size: 16px; font-weight: 700; color: #FFF; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-question svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .faq-answer { padding: 0 22px 18px; font-size: 15px; color: #B8B8B8; line-height: 1.7; }
+
+    .site-footer { background: #0A0A0A; border-top: 1px solid #1C1C1C; padding: 48px 24px; text-align: center; font-size: 14px; color: #8A8A8A; margin-top: 80px; }
+    html body .site-footer a { color: #A0A0A0; }
+    html body .site-footer a:hover { color: #C1DD2D; }
+
+    /* Light Theme Contrast Rules (WCAG 2.2 AA Compliant) */
+    html[data-theme="light"] body { background: #FAFAFA; color: #171717; }
+    html[data-theme="light"] .site-header { background: rgba(250,250,250,0.88); border-bottom-color: #E5E5E5; }
+    html[data-theme="light"] .site-header .logo { color: #171717; }
+    html[data-theme="light"] body .site-header nav a { color: #525252; }
+    html[data-theme="light"] body .site-header nav a:hover { color: #0A0A0A; }
+    html[data-theme="light"] body .article-hero h1 { color: #0A0A0A; }
+    html[data-theme="light"] body .article-main h2 { color: #0A0A0A; border-top-color: #E5E5E5; }
+    html[data-theme="light"] body .article-main h3 { color: #171717; }
+    html[data-theme="light"] body .article-main h4 { color: #262626; }
+    html[data-theme="light"] body .article-main p, html[data-theme="light"] body .article-main ul, html[data-theme="light"] body .article-main ol { color: #383838; }
+    html[data-theme="light"] body .article-main strong { color: #0A0A0A; }
+    html[data-theme="light"] .featured-summary { background: #F4F4F5; border-color: #E4E4E7; border-left-color: #849E00; }
+    html[data-theme="light"] body .featured-summary p { color: #18181B; }
+    html[data-theme="light"] .featured-summary li { color: #3F3F46; }
+    html[data-theme="light"] pre { background: #F4F4F5; border-color: #E4E4E7; color: #18181B; }
+    html[data-theme="light"] pre code { background: transparent; color: #18181B; }
+    html[data-theme="light"] code { background: #E4E4E7; color: #4D6300; }
+    html[data-theme="light"] a { color: #4D6300; }
+    html[data-theme="light"] a:hover { color: #364600; }
+    html[data-theme="light"] body a { color: #4D6300; }
+    html[data-theme="light"] body a:hover { color: #364600; }
+    html[data-theme="light"] .breadcrumb a { color: #4D6300; }
+    html[data-theme="light"] .breadcrumb a:hover { color: #364600; }
+    html[data-theme="light"] .breadcrumb .current { color: #171717; }
+    html[data-theme="light"] .breadcrumb .sep { color: #A1A1AA; }
+    html[data-theme="light"] .toc-nav a { color: #3F3F46; }
+    html[data-theme="light"] .toc-nav a:hover { color: #4D6300; }
+    html[data-theme="light"] .site-footer a { color: #4D6300; }
+    html[data-theme="light"] .site-footer a:hover { color: #364600; }
+    html[data-theme="light"] .article-hero .tag { background: #E4E4E7; color: #4D6300; border-color: #D4D4D8; }
+    html[data-theme="light"] .site-footer { background: #FAFAFA; border-top-color: #E5E5E5; color: #52525B; }
+    html[data-theme="light"] .sidebar-card { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .cta-sidebar-box { background: #ECFDF5; border-color: #A7F3D0; }
+    html[data-theme="light"] .cta-sidebar-box .cta-title { color: #064E3B; }
+    html[data-theme="light"] body .cta-sidebar-box p { color: #047857; }
+    html[data-theme="light"] .table-container { border-color: #E4E4E7; }
+    html[data-theme="light"] .data-table th { background: #F4F4F5; color: #18181B; border-bottom-color: #E4E4E7; }
+    html[data-theme="light"] .data-table td { border-bottom-color: #E4E4E7; color: #3F3F46; }
+    html[data-theme="light"] .interactive-sandbox { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .sandbox-header { border-bottom-color: #E4E4E7; }
+    html[data-theme="light"] .sandbox-title { color: #18181B; }
+    html[data-theme="light"] .control-row label, html[data-theme="light"] .checkbox-pill { color: #374151; }
+    html[data-theme="light"] .preview-stage-container { background: #F9FAFB; border-color: #D1D5DB; }
+    html[data-theme="light"] body .control-select, html[data-theme="light"] body .control-input { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
+    html[data-theme="light"] body button.secondary-btn { background: #FFFFFF; border-color: #D1D5DB; color: #18181B; }
+    html[data-theme="light"] .stats-readout-box { background: #FFFFFF; border-color: #E4E4E7; }
+    html[data-theme="light"] .stat-val { color: #18181B; }
+    html[data-theme="light"] .stat-val.highlight { color: #4D6300; }
+    html[data-theme="light"] .stat-val.danger { color: #B91C1C; }
+    html[data-theme="light"] .sandbox-badge { background: #E4E4E7; color: #4D6300; border-color: #D4D4D8; }
+    html[data-theme="light"] .formula-card { background: #F4F4F5; border-color: #E4E4E7; border-left-color: #849E00; }
+    html[data-theme="light"] .formula-body { color: #18181B; }
+    html[data-theme="light"] .formula-title { color: #4D6300; }
+    html[data-theme="light"] .formula-desc { color: #52525B; }
+    html[data-theme="light"] .takeaway-box { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] body .article-main .takeaway-box h3 { color: #4D6300; }
+    html[data-theme="light"] .warning-box { background: #FEF2F2; border-color: #FECACA; border-left-color: #DC2626; }
+    html[data-theme="light"] .warning-box .warning-title { color: #991B1B; }
+    html[data-theme="light"] body .article-main .warning-box p { color: #7F1D1D; }
+    html[data-theme="light"] .faq-item { background: #F4F4F5; border-color: #E4E4E7; }
+    html[data-theme="light"] .faq-question { color: #18181B; }
+    html[data-theme="light"] .faq-answer { color: #3F3F46; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      <span>IconStash</span>
+    </a>
+    <nav>
+      <a href="/articles/">Articles</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle visual theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href="/articles/" class="header-cta">Browse 141 Guides</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">IconStash</a>
+      <span class="sep">/</span>
+      <a href="/articles/">Articles</a>
+      <span class="sep">/</span>
+      <span class="current">App Icon Sizes &amp; Adaptive Icons Guide</span>
+    </nav>
+
+    <header class="article-hero">
+      <span class="tag">Mobile &amp; PWA Icon Systems</span>
+      <h1>App Icon Sizes Complete Guide (2026): iOS, Android Adaptive, Monochrome &amp; PWA Maskable Icons</h1>
+      <div class="article-meta">
+        <span>Published by <a href="/about/">Jouni Flemming</a></span>
+        <span>•</span>
+        <span>Updated November 30, 2026</span>
+        <span>•</span>
+        <span>20 min read</span>
+        <span>•</span>
+        <span id="meta-word-count">4,033 words</span>
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <article class="article-main">
+        <div class="featured-summary">
+          <p><strong>Direct Answer:</strong> Shipping crisp <strong>app icon sizes</strong> in 2026 requires three platform specs from one master vector: an opaque <code>1024×1024px</code> PNG (plus Dark and Tinted layers) for Xcode <code>AppIcon.appiconset</code>, a <code>108×108 dp</code> <strong>Android adaptive icon</strong> keeping artwork inside the central <code>66×66 dp</code> circle plus a <code>&lt;monochrome&gt;</code> layer, and separate <code>192×192</code> / <code>512×512</code> <code>"any"</code> and <code>"maskable"</code> (<code>80%</code> safe-zone) PNGs for PWA <code>manifest.json</code>.</p>
+          <ul>
+            <li><strong>Interactive Safe-Zone Simulator &amp; Manifest Builder:</strong> Test your icon across Android Circle, Squircle, Teardrop, iOS Superellipse, Dark/Tinted, Monochrome, and PWA Maskable masks below—drag to test optical centering and copy ready-to-paste <code>manifest.json</code>, Android XML, or Xcode <code>Contents.json</code>.</li>
+            <li><strong>2026 iOS Layered Appearance Rules:</strong> Avoid App Store Connect alpha-channel rejections on Light icons while configuring transparent Dark and Tinted icon layers for modern iOS home screens.</li>
+            <li><strong>Android 108dp &amp; Monochrome Specs:</strong> Master <code>66dp</code> safe-zone math, legacy <code>72dp</code> keylines, <code>xxxhdpi</code> (432px) raster fallbacks, and Material You wallpaper tinting.</li>
+            <li><strong>Lighthouse PWA Maskable Compliance:</strong> Understand why combining <code>"any maskable"</code> fails visual QA and how the W3C <code>40%</code>-radius safe zone prevents launcher clipping.</li>
+          </ul>
+        </div>
+
+        <figure class="article-figure">
+          <img src="/assets/articles/app-icon-sizes-pwa-and-adaptive-icons-guide.jpg"
+               alt="Stacked dark metallic app icon layers showing rounded squircle, superellipse, and circle launcher masks with a glowing electric lime safe-zone ring"
+               width="1200" height="675"
+               fetchpriority="high" decoding="async">
+          <figcaption>Figure 1: Cross-platform app icon geometry stacking iOS superellipse, Android 108dp adaptive layers, and circular safe-zone keylines.</figcaption>
+        </figure>
+
+        <section id="section-universal-matrix">
+          <h2>1. Universal App Icon Sizing Matrix (iOS, Android, PWA &amp; Desktop 2026)</h2>
+          <p><strong>Short Answer:</strong> Modern toolchains no longer require hand-exporting 35 separate PNG resolutions. Author one clean vector master, export a <code>1024×1024</code> iOS PNG, a <code>432×432</code> (<code>108dp</code>) Android foreground/background pair, and <code>192×192</code> / <code>512×512</code> PWA icons (plus macOS/Windows store sizes if shipping desktop binaries).</p>
+
+          <p>Every mobile OS and browser vendor enforces strict rules around aspect ratio, corner rounding, transparency, and safe-zone bleed margins. Failing a single rule triggers automated App Store rejections, awkward white boxes inside Android app drawers, or failed Google Lighthouse installability checks. The master reference matrix below summarizes every mandatory <strong>app icon sizes</strong> specification across iOS, Android, Progressive Web Apps, and desktop wrappers:</p>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Platform / Target</th>
+                  <th scope="col">Master Asset Size</th>
+                  <th scope="col">Safe Zone Diameter</th>
+                  <th scope="col">Format &amp; Alpha Rules</th>
+                  <th scope="col">Required Config File</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>iOS / iPadOS (Single Size)</strong></td>
+                  <td><code>1024×1024 px</code></td>
+                  <td>Full square (OS applies squircle)</td>
+                  <td>Opaque PNG (no alpha on Light); PNG alpha allowed on Dark/Tinted</td>
+                  <td><code>AppIcon.appiconset/Contents.json</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Android Adaptive Icon</strong></td>
+                  <td><code>108×108 dp</code> (<code>432×432 px</code> xxxhdpi)</td>
+                  <td><code>66×66 dp</code> (<code>61.1%</code>)</td>
+                  <td>2–3 layers (Background + Foreground + Monochrome VectorDrawable/PNG)</td>
+                  <td><code>res/mipmap-anydpi-v26/ic_launcher.xml</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Google Play Store Listing</strong></td>
+                  <td><code>512×512 px</code></td>
+                  <td>No rounded corners baked in</td>
+                  <td>32-bit PNG (alpha allowed for rounding, max 1024 KB)</td>
+                  <td>Play Console Store Listing</td>
+                </tr>
+                <tr>
+                  <td><strong>PWA Standard (<code>"any"</code>)</strong></td>
+                  <td><code>192×192 px</code> &amp; <code>512×512 px</code></td>
+                  <td><code>90%</code> visual balance</td>
+                  <td>PNG with transparent background</td>
+                  <td><code>manifest.json</code> (<code>"purpose": "any"</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>PWA Maskable (<code>"maskable"</code>)</strong></td>
+                  <td><code>192×192 px</code> &amp; <code>512×512 px</code></td>
+                  <td><code>80%</code> (<code>40%</code> radius)</td>
+                  <td>Opaque full-bleed PNG (<code>10%</code> margin on every edge)</td>
+                  <td><code>manifest.json</code> (<code>"purpose": "maskable"</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>macOS Desktop App</strong></td>
+                  <td><code>1024×1024 px</code> (<code>512@2x</code>)</td>
+                  <td><code>~80%</code> (824×824 squircle grid)</td>
+                  <td>PNG with transparent drop-shadow margin inside <code>.icns</code></td>
+                  <td>Xcode Asset Catalog / <code>iconutil</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Windows MSIX / Store</strong></td>
+                  <td><code>44×44</code> to <code>310×310 px</code> + scales</td>
+                  <td><code>75%–85%</code> unplated</td>
+                  <td>Transparent PNGs (<code>AppList</code>, <code>Square150x150Logo</code>)</td>
+                  <td><code>Package.appxmanifest</code> / <code>.ico</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Note a critical boundary: app launchers (home screens, iOS SpringBoard, Android drawers, PWA install prompts) use the dedicated high-resolution PNG and adaptive XML pipeline covered in this guide—whereas browser tabs, bookmarks, and Google Search SERP badges rely on <code>favicon.ico</code>, <code>favicon.svg</code>, and <code>apple-touch-icon</code> (180×180). For browser-tab favicon rules, read our dedicated <a href="/articles/favicon-complete-guide-2026/">Favicon Complete Guide (2026)</a>.</p>
+
+          <h3>Store Listing Icons vs. Installed Home-Screen Tiles</h3>
+          <p>A subtle conversion leak happens when a product's Google Play Store listing icon (<code>512×512 px</code>) or App Store Connect marketing tile looks visually unrelated to the icon installed onto the user's home screen. On Google Play, Google automatically applies a dynamic rounded-square mask and subtle drop shadow to your <code>512×512</code> store icon—never bake rounded corners, gloss overlays, or promotional "NEW" corner ribbons into the master asset. Keep identical foreground glyph proportions, background palette, and optical padding between your Play Store listing asset, iOS <code>1024×1024</code> Light icon, Android adaptive foreground, and PWA <code>512×512</code> maskable PNG so users spot your app effortlessly right after installation.</p>
+        </section>
+
+        <section id="section-ios-app-icons">
+          <h2>2. iOS &amp; macOS App Icons: 1024×1024 Single-Size, No-Alpha Rule &amp; Dark/Tinted Layers</h2>
+          <p><strong>Short Answer:</strong> Xcode simplifies <strong>ios app icon sizes</strong> to a single <code>1024×1024px</code> master PNG per appearance slot (Light, Dark, Tinted). Light icons must be 100% opaque with square corners so Apple's continuous superellipse mask never exposes transparent artifacts or triggers App Store Connect rejections.</p>
+
+          <p>Prior to Xcode 14, iOS engineers had to export and wire eighteen separate PNG resolutions (<code>20pt@2x</code>, <code>29pt@3x</code>, <code>40pt@2x</code>, <code>60pt@3x</code>, <code>76pt@2x</code>, <code>83.5pt@2x</code>, and <code>1024×1024</code>) inside <code>Images.xcassets/AppIcon.appiconset</code>. Today, selecting <em>Single Size</em> in Xcode's Attributes Inspector reduces the entire iOS/iPadOS matrix to one <code>1024×1024</code> raster file that Xcode compiles and downscales cleanly into <code>Assets.car</code> during archiving.</p>
+
+          <h3>iOS Dark Mode, Tinted &amp; Liquid Glass Layered Appearances</h3>
+          <p>Modern iOS versions allow users to customize home screens with Dark, Tinted, and translucent glass-style icon appearances. If your app ships only a legacy flat Light icon, iOS attempts an automatic heuristic inversion that frequently mangles gradients or turns dark backgrounds muddy gray. Providing explicit appearance variants inside <code>AppIcon.appiconset/Contents.json</code> guarantees crisp visual parity:</p>
+
+          <ul>
+            <li><strong>Any / Light Appearance (<code>1024×1024px</code>, Opaque RGB):</strong> Must contain zero alpha channel! Export full-bleed square artwork with no pre-rounded corners. Apple applies its proprietary continuous-curvature superellipse mask dynamically across iPhone, iPad, Spotlight, and Notification banners.</li>
+            <li><strong>Dark Appearance (<code>1024×1024px</code>, Transparent Foreground Supported):</strong> Uses a transparent background (or dark charcoal surface) paired with bright, high-contrast foreground vectors so iOS composites your glyph smoothly onto its native dark tile gradient.</li>
+            <li><strong>Tinted Appearance (<code>1024×1024px</code>, Grayscale/White Alpha):</strong> Supply a grayscale-plus-alpha foreground icon on a transparent canvas; iOS dynamically maps white luminance values to the user's chosen home-screen tint color against a dark translucent plate.</li>
+          </ul>
+
+          <div class="warning-box">
+            <div class="warning-title">Avoid the Classic ITMS-90717 App Store Connect Rejection</div>
+            <p>Even if your macOS Finder preview looks normal, exporting a <code>1024×1024</code> Light iOS icon from Figma with "Include transparent background" or pre-clipped rounded corners leaves an active alpha channel inside the PNG header. App Store Connect immediately rejects builds with <em>ITMS-90717: Invalid App Store Icon — The App Store Icon cannot be transparent nor contain an alpha channel</em>. Flatten Light icons onto an opaque background and strip alpha before archiving.</p>
+          </div>
+
+          <pre><code>// Assets.xcassets/AppIcon.appiconset/Contents.json (iOS Single Size + Dark/Tinted)
+{
+  "images": [
+    {
+      "filename": "AppIcon-Light-1024.png",
+      "idiom": "universal",
+      "platform": "ios",
+      "size": "1024x1024"
+    },
+    {
+      "appearances": [{ "appearance": "luminosity", "value": "dark" }],
+      "filename": "AppIcon-Dark-1024.png",
+      "idiom": "universal",
+      "platform": "ios",
+      "size": "1024x1024"
+    },
+    {
+      "appearances": [{ "appearance": "luminosity", "value": "tinted" }],
+      "filename": "AppIcon-Tinted-1024.png",
+      "idiom": "universal",
+      "platform": "ios",
+      "size": "1024x1024"
+    }
+  ],
+  "info": { "author": "xcode", "version": 1 }
+}</code></pre>
+
+          <h3>iPad, watchOS &amp; macOS Size Nuances</h3>
+          <p>While Single Size handles iPhone and iPad automatically (generating <code>167×167</code> for iPad Pro 12.9" and <code>152×152</code> for iPad Air/Mini), macOS desktop apps follow a distinct aesthetic rule: unlike edge-to-edge iOS icons, macOS icons keep an internal <code>824×824</code> squircle centered inside a transparent <code>1024×1024</code> canvas (leaving ~100px padding on every side for Apple's standard drop shadow) so your app doesn't look 20% larger than native Finder, Safari, and Xcode tiles in the Dock.</p>
+
+          <h3>watchOS, visionOS &amp; Dynamic Alternate App Icons (CFBundleAlternateIcons)</h3>
+          <p>Cross-platform Apple ecosystems add two additional icon targets worth standardizing early. First, <strong>watchOS</strong> expects a single opaque <code>1024×1024px</code> square icon that watchOS crops into a circle automatically (keep essential geometry inside the central 80% circle), whereas <strong>visionOS</strong> uses a three-layer circular <code>1024×1024</code> stack (Back, Middle, Front) with parallax depth when users gaze at the tile. Second, if your iOS product lets users customize their home-screen badge—a popular retention perk in productivity and developer apps—register alternate <code>1024×1024</code> PNG sets in <code>Info.plist</code> under <code>CFBundleAlternateIcons</code> (or Xcode's <em>Include All App Icon Assets</em> build flag) and switch them at runtime with <code>UIApplication.shared.setAlternateIconName</code>.</p>
+        </section>
+
+        <section id="section-android-adaptive">
+          <h2>3. Android Adaptive Icons: 108dp Grid, 66dp Safe Zone &amp; Monochrome XML</h2>
+          <p><strong>Short Answer:</strong> Every <strong>android adaptive icon</strong> renders inside a <code>108×108 dp</code> canvas (<code>432×432 px</code> at <code>xxxhdpi</code>) composed of an opaque background layer, a transparent foreground layer, and an optional Android 13+ <code>&lt;monochrome&gt;</code> layer—with all critical glyph details kept strictly inside the central <code>66×66 dp</code> circle.</p>
+
+          <p>Because Android OEMs (Google Pixel, Samsung One UI, Xiaomi HyperOS, Nothing OS, and OnePlus OxygenOS) apply wildly different launcher masks—circles, squircles, rounded squares, teardrops, and hexagons—as well as subtle parallax animations during drag gestures, shipping a static pre-masked PNG causes clipped edges or mismatched white borders. Adaptive icons separate the icon into independent layers so the launcher handles masking and spring motion dynamically.</p>
+
+          <div class="formula-card">
+            <div class="formula-title">Android Adaptive Icon Safe-Zone Geometry</div>
+            <div class="formula-body">masterCanvas = 108 × 108 dp &nbsp;|&nbsp; safeCircleDiameter = 66 dp (61.1%) &nbsp;|&nbsp; visibleMask = 72 dp (66.7%)</div>
+            <div class="formula-desc">The outer <code>18 dp</code> perimeter on every side (<code>108 - 72 = 36 dp</code> total) acts as a motion bleed zone for launcher parallax; anything outside the central <code>66 dp</code> diameter risks clipping on aggressive teardrop or circular OEM masks.</div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Android Density Bucket</th>
+                  <th scope="col">Scale Factor</th>
+                  <th scope="col">Full Layer Size (108dp)</th>
+                  <th scope="col">Masked Launcher View (72dp)</th>
+                  <th scope="col">Safe Zone Circle (66dp)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>mdpi</code> (1× baseline)</td>
+                  <td>1.0×</td>
+                  <td>108 × 108 px</td>
+                  <td>72 × 72 px</td>
+                  <td>66 × 66 px</td>
+                </tr>
+                <tr>
+                  <td><code>hdpi</code></td>
+                  <td>1.5×</td>
+                  <td>162 × 162 px</td>
+                  <td>108 × 108 px</td>
+                  <td>99 × 99 px</td>
+                </tr>
+                <tr>
+                  <td><code>xhdpi</code></td>
+                  <td>2.0×</td>
+                  <td>216 × 216 px</td>
+                  <td>144 × 144 px</td>
+                  <td>132 × 132 px</td>
+                </tr>
+                <tr>
+                  <td><code>xxhdpi</code></td>
+                  <td>3.0×</td>
+                  <td>324 × 324 px</td>
+                  <td>216 × 216 px</td>
+                  <td>198 × 198 px</td>
+                </tr>
+                <tr>
+                  <td><code>xxxhdpi</code> (Master Raster)</td>
+                  <td>4.0×</td>
+                  <td>432 × 432 px</td>
+                  <td>288 × 288 px</td>
+                  <td>264 × 264 px</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Configuring VectorDrawable &amp; Android 13+ Monochrome Themed Icons</h3>
+          <p>Whenever your app logo consists of clean vector paths without photographic textures, author both foreground and monochrome layers as Android VectorDrawables inside <code>res/drawable/</code> instead of five separate raster PNG density buckets. VectorDrawables stay razor-sharp at any DPI while shrinking APK size significantly—and adding the <code>&lt;monochrome&gt;</code> element inside <code>res/mipmap-anydpi-v26/ic_launcher.xml</code> ensures your app participates seamlessly in Material You dynamic wallpaper theming.</p>
+
+          <pre><code>&lt;!-- res/mipmap-anydpi-v26/ic_launcher.xml --&gt;
+&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;background android:drawable="@color/ic_launcher_background" /&gt;
+    &lt;foreground android:drawable="@drawable/ic_launcher_foreground" /&gt;
+    &lt;monochrome android:drawable="@drawable/ic_launcher_monochrome" /&gt;
+&lt;/adaptive-icon&gt;</code></pre>
+
+          <p>Remember to keep legacy fallback raster icons (<code>ic_launcher.png</code> and <code>ic_launcher_round.png</code>) inside <code>res/mipmap-*</code> directories if your <code>minSdk</code> supports devices below API 26, or generate both sets automatically via Android Studio's Image Asset Studio.</p>
+
+          <h3>Expo, React Native &amp; Flutter Adaptive Configuration</h3>
+          <p>Teams shipping cross-platform mobile apps via React Native or Expo rarely edit <code>ic_launcher.xml</code> manually—instead, Expo's continuous native generation (CNG) reads <code>app.json</code> / <code>app.config.ts</code> and compiles every density bucket at prebuild time. Always declare <code>android.adaptiveIcon.foregroundImage</code>, <code>monochromeImage</code>, and <code>backgroundColor</code> separately (at <code>1024×1024</code> or <code>432×432</code> with zero baked-in rounding) alongside <code>ios.icon</code> (<code>1024×1024</code> opaque). For in-app UI icons inside React Native screens, follow our <a href="/articles/how-to-use-svg-icons-in-react-native-and-expo/">React Native &amp; Expo SVG Icons Guide</a>.</p>
+        </section>
+
+        <section id="section-architecture-diagram">
+          <h2>4. Figure 2: Cross-Platform App Icon Safe-Zone &amp; Masking Architecture</h2>
+          <p><strong>Short Answer:</strong> Designing one master vector inside nested safe-zone rings—keeping the core brand mark within the strictest <code>61.1%</code> (<code>66/108dp</code>) Android boundary and extending background color cleanly to <code>100%</code>—eliminates clipping across Android OEMs, iOS superellipses, and PWA maskable launchers.</p>
+
+          <p>Rather than designing three completely unrelated icon geometries from scratch, top product teams align one modular SVG grid to all three platform mask constraints simultaneously. Figure 2 compares the exact safe-zone percentages and bleed margins across Android, PWA, and iOS.</p>
+
+          <figure class="article-figure">
+            <svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figure 2: Cross-Platform App Icon Safe Zone and Masking Architecture across iOS, Android, and PWA">
+              <rect width="960" height="320" fill="#0D0D0D" rx="8" stroke="#222222" stroke-width="1"></rect>
+              <defs>
+                <marker id="aiArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                  <polygon points="0 0, 8 3, 0 6" fill="#C1DD2D"></polygon>
+                </marker>
+              </defs>
+
+              <g transform="translate(24, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">MASTER VECTOR</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">Clean SVG Source</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#A3A3A3" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">1024×1024 Grid Master</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">Core Glyph &lt;= 61.1%</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Full-Bleed Backdrop</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Single Source of Truth</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Zero Pixel Resampling</text>
+              </g>
+
+              <line x1="220" y1="160" x2="250" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
+
+              <g transform="translate(258, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">IOS / XCODE</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">1024×1024 Single Size</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Opaque Light PNG</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">OS Squircle Mask</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Dark &amp; Tinted Alpha</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#38BDF8" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">No Alpha on Light Icon</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">AppIcon.appiconset</text>
+              </g>
+
+              <line x1="454" y1="160" x2="484" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
+
+              <g transform="translate(492, 40)">
+                <rect width="196" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="98" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">ANDROID ADAPTIVE</text>
+                <text x="98" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">108dp Layered XML</text>
+                <rect x="18" y="78" width="160" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="98" y="96" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">66dp Circle Safe Zone</text>
+                <text x="98" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">FG + BG + Monochrome</text>
+                <text x="98" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">432px xxxhdpi Master</text>
+                <rect x="18" y="182" width="160" height="28" fill="#1C1C1C" rx="4" stroke="#A855F7" stroke-width="0.6"></rect>
+                <text x="98" y="200" fill="#A855F7" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Material You Tinted</text>
+                <text x="98" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">Circle / Squircle / Drop</text>
+              </g>
+
+              <line x1="688" y1="160" x2="718" y2="160" stroke="#C1DD2D" stroke-width="2" marker-end="url(#aiArrow)"></line>
+
+              <g transform="translate(726, 40)">
+                <rect width="210" height="240" fill="#141414" stroke="#262626" rx="6"></rect>
+                <text x="105" y="32" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="middle">PWA MANIFEST</text>
+                <text x="105" y="56" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="13" font-weight="600" text-anchor="middle">192 &amp; 512px Icons</text>
+                <rect x="18" y="78" width="174" height="28" fill="#1C1C1C" rx="4"></rect>
+                <text x="105" y="96" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">80% Maskable Safe Ring</text>
+                <text x="105" y="136" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12" text-anchor="middle">Split "any" &amp; "maskable"</text>
+                <text x="105" y="156" fill="#888888" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">10% Full-Bleed Margin</text>
+                <rect x="18" y="182" width="174" height="28" fill="#1C1C1C" rx="4" stroke="#C1DD2D" stroke-width="0.6"></rect>
+                <text x="105" y="200" fill="#C1DD2D" font-family="'JetBrains Mono', monospace" font-size="10.5" text-anchor="middle">Lighthouse 100/100</text>
+                <text x="105" y="228" fill="#666666" font-family="'Inter', sans-serif" font-size="11" text-anchor="middle">manifest.json Ready</text>
+              </g>
+            </svg>
+            <figcaption>Figure 2: Unified vector-to-platform export workflow aligning iOS 1024px, Android 108dp/66dp adaptive layers, and PWA 80% maskable safe zones.</figcaption>
+          </figure>
+        </section>
+
+        <section id="section-interactive-simulator">
+          <h2>5. Interactive Adaptive &amp; Maskable Icon Safe-Zone Simulator + manifest.json Builder</h2>
+          <p><strong>Short Answer:</strong> Preview how your icon survives Android Circle, Squircle, Teardrop, iOS Superellipse, Dark/Tinted, Monochrome, and PWA 80% Maskable cutouts below—tune foreground scale, drag the glyph directly inside the master grid (or nudge with arrow keys) to verify optical centering, and copy production-ready configs in one click.</p>
+
+          <p>Notice what happens when you push the foreground scale slider past <code>66%</code> on Android Circle/Teardrop or past <code>80%</code> on PWA Maskable: the dashed lime safe-zone ring flags an immediate clipping warning before a single store submission fails.</p>
+
+          <div class="interactive-sandbox" id="interactive-app-icon-studio">
+            <div class="sandbox-header">
+              <div class="sandbox-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1DD2D" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="5"></circle>
+                </svg>
+                <span>Adaptive &amp; Maskable Icon Safe-Zone Simulator</span>
+              </div>
+              <span class="sandbox-badge">iOS + Android + PWA</span>
+            </div>
+
+            <div class="sandbox-controls">
+              <div class="control-row">
+                <label for="ai-platform-select">Platform &amp; Launcher Mask</label>
+                <select id="ai-platform-select" class="control-select">
+                  <option value="pwa-maskable" selected>PWA Maskable (80% Safe Zone)</option>
+                  <option value="android-circle">Android Adaptive — Circle</option>
+                  <option value="android-squircle">Android Adaptive — Squircle</option>
+                  <option value="android-teardrop">Android Adaptive — Teardrop</option>
+                  <option value="android-monochrome">Android 13+ Monochrome Themed</option>
+                  <option value="ios-light">iOS Superellipse (1024px Opaque)</option>
+                  <option value="ios-dark">iOS Dark / Tinted Layered</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <label for="ai-motif-select">Foreground Glyph Motif</label>
+                <select id="ai-motif-select" class="control-select">
+                  <option value="layers" selected>IconStash Stack Layers</option>
+                  <option value="rocket">Launch Rocket (Diagonal)</option>
+                  <option value="bolt">Electric Bolt Shield</option>
+                  <option value="terminal">Developer Terminal</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <label for="ai-scale-slider">Foreground Glyph Scale (<span id="ai-scale-val">60%</span>)</label>
+                <input type="range" id="ai-scale-slider" class="control-input" min="45" max="96" step="1" value="60">
+              </div>
+
+              <div class="control-row">
+                <label for="ai-bg-select">Icon Background Surface</label>
+                <select id="ai-bg-select" class="control-select">
+                  <option value="obsidian" selected>Obsidian Dark (#0F172A)</option>
+                  <option value="lime">Electric Lime (#C1DD2D)</option>
+                  <option value="indigo">Deep Indigo (#312E81)</option>
+                  <option value="light">Pure Light (#F8FAFC)</option>
+                </select>
+              </div>
+
+              <div class="control-row">
+                <label for="ai-appname-input">App Name (for manifest.json)</label>
+                <input type="text" id="ai-appname-input" class="control-input" value="IconStash App" maxlength="40">
+              </div>
+            </div>
+
+            <div class="checkbox-row">
+              <label class="checkbox-pill" for="ai-safezone-toggle">
+                <input type="checkbox" id="ai-safezone-toggle" checked>
+                <span>Overlay 66dp (61.1%) &amp; 80% Maskable Safe-Zone Rings</span>
+              </label>
+            </div>
+
+            <div class="preview-stage-container">
+              <svg id="ai-live-canvas" viewBox="0 0 760 440" width="760" height="440" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="graphics-document" aria-label="Interactive Adaptive and Maskable Icon Safe-Zone Preview">
+              </svg>
+            </div>
+
+            <div class="stats-readout-box" aria-live="polite">
+              <div class="stat-item">
+                <span class="stat-label">Android 66dp Check</span>
+                <span class="stat-val highlight" id="ai-stat-android">PASS (60% &lt;= 61.1%)</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">PWA 80% Maskable</span>
+                <span class="stat-val highlight" id="ai-stat-pwa">PASS (20% Bleed)</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">iOS Alpha Policy</span>
+                <span class="stat-val highlight" id="ai-stat-ios">Opaque Verified</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Optical Offset</span>
+                <span class="stat-val" id="ai-stat-offset">dx: 0, dy: 0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Lighthouse Audit</span>
+                <span class="stat-val highlight" id="ai-stat-lighthouse">any + maskable Ready</span>
+              </div>
+            </div>
+
+            <div class="action-btn-row">
+              <button type="button" class="secondary-btn" id="ai-reset-pos-btn">Center Glyph</button>
+              <button type="button" class="secondary-btn" id="ai-copy-android-btn">Copy Android XML</button>
+              <button type="button" class="secondary-btn" id="ai-copy-xcode-btn">Copy Xcode Contents.json</button>
+              <button type="button" class="copy-btn" id="ai-copy-manifest-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy manifest.json</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-pwa-maskable">
+          <h2>6. PWA Icon Sizes &amp; Maskable Icons: Passing Chrome &amp; Lighthouse Audits</h2>
+          <p><strong>Short Answer:</strong> Progressive Web Apps require at least <code>192×192</code> and <code>512×512</code> PNG icons in <code>manifest.json</code>—and to pass Lighthouse's <code>maskable-icon</code> audit without shrinking desktop shortcuts, declare separate icon objects for <code>"purpose": "any"</code> and <code>"purpose": "maskable"</code>.</p>
+
+          <p>When Chrome, Edge, or Android WebAPK installs your web application onto a user's home screen, the OS needs a square icon it can crop into circles, rounded squares, or teardrops to match native apps. If you ship only a transparent logo icon (<code>"purpose": "any"</code>), Android forces a harsh white square plate behind your artwork—making your PWA look dated beside native apps.</p>
+
+          <h3>The W3C 80% Maskable Safe-Zone Rule</h3>
+          <p>Under the W3C Web App Manifest specification, a <strong>maskable icon</strong> guarantees that the central circle of diameter <code>0.8 × width</code> (radius <code>0.4 × width</code>, leaving a <code>10%</code> margin on top, bottom, left, and right) will never be cropped by any platform mask. For a <code>512×512 px</code> maskable PNG, the safe circle spans <code>409.6 px</code> centered at <code>(256, 256)</code>; for <code>192×192 px</code>, it spans <code>153.6 px</code>. Fill the entire <code>100%</code> square canvas with your brand background color so no jagged corners ever peek out.</p>
+
+          <div class="warning-box">
+            <div class="warning-title">Stop Using "purpose": "any maskable" in manifest.json</div>
+            <p>Lighthouse explicitly warns against combining <code>"purpose": "any maskable"</code> on a single icon file! When one entry serves both roles, desktop Chrome, macOS Chrome Apps, and Windows Taskbar pin your full-bleed maskable square without applying a mask—leaving your logo looking awkwardly tiny inside a rigid colored box. Always split transparent <code>"any"</code> icons from padded full-bleed <code>"maskable"</code> icons.</p>
+          </div>
+
+          <pre><code>{
+  "name": "IconStash",
+  "short_name": "IconStash",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}</code></pre>
+
+          <h3>Checking Installability Prompts &amp; Splash Screen Generation</h3>
+          <p>Android Chrome automatically synthesizes a native PWA splash screen by combining your manifest's <code>background_color</code>, <code>name</code>, and <code>512×512</code> icon. Providing a crisp <code>512×512</code> maskable PNG (or transparent <code>any</code> PNG matching <code>background_color</code>) prevents blurry upscaled launch screens on high-DPI OLED phones.</p>
+
+          <h3>App Shortcuts, Rich Install UI &amp; Relative Manifest URL Pitfalls</h3>
+          <p>Two manifest edge cases routinely break PWA icons after deployment. First, all <code>src</code> paths inside <code>manifest.json</code> resolve relative to the <em>manifest file's URL</em>, not the current HTML page—so placing your manifest at <code>/static/manifest.webmanifest</code> with <code>"src": "icons/icon-192.png"</code> looks for <code>/static/icons/icon-192.png</code> unless prefixed with a leading slash (<code>/icons/icon-192.png</code>). Second, if your PWA declares long-press launcher <code>shortcuts</code> (such as "New Note" or "Search"), supply crisp <code>96×96</code> or <code>192×192</code> PNG shortcut icons with <code>"purpose": "any"</code> and verify every icon URL returns HTTP <code>200 OK</code> with <code>image/png</code> headers.</p>
+
+          <h3>Desktop PWA Titlebars, macOS Safari Web Apps &amp; ChromeOS Launchers</h3>
+          <p>While mobile Chrome prioritizes <code>maskable</code> assets, desktop install targets—Windows 11 Edge/Chrome apps, macOS Sonoma+ Safari "Add to Dock" web apps, and ChromeOS shelf launchers—pull your largest transparent <code>"purpose": "any"</code> PNG (<code>512×512</code> or <code>1024×1024</code>). On macOS Safari, remember to include a matching <code>180×180</code> opaque <code>&lt;link rel="apple-touch-icon"&gt;</code> in your HTML head alongside your manifest so "Add to Home Screen" on iPhone/iPad never falls back to a low-resolution webpage screenshot.</p>
+        </section>
+
+        <section id="section-optical-centering">
+          <h2>7. Optical Centering vs. Mathematical Centering on Rounded &amp; Squircle Masks</h2>
+          <p><strong>Short Answer:</strong> Geometric bounding-box centering often makes asymmetric icons—like triangles, play buttons, rockets, or speech bubbles—look visibly off-balance inside circular and squircle masks. Shifting asymmetric glyphs <code>2%</code> to <code>5%</code> toward their heavier visual mass restores perceptual balance.</p>
+
+          <p>Every designer has experienced the illusion: you click "Align Horizontal &amp; Vertical Center" in Figma, export a <code>1024×1024</code> app icon, preview it inside an iOS superellipse or Android circle—and the symbol still looks weirdly shifted to the left. That illusion happens because bounding boxes weigh empty corner space identically to solid pixels.</p>
+
+          <ul>
+            <li><strong>Right-Pointing Play Triangles &amp; Rockets:</strong> A triangle pointing right concentrates two-thirds of its pixel mass on the left half. Nudge it <code>+3%</code> to <code>+5%</code> horizontally toward the apex so its visual center of gravity aligns with the circle's midpoint.</li>
+            <li><strong>Sharp-Tipped Shields &amp; Drops:</strong> Pointed bottom vertices sit inside a wider empty bottom margin inside a circle; nudge vertically upward by <code>-2%</code> so the wider top shoulders do not crowd the top circular arc.</li>
+            <li><strong>Superellipse Corner Clearance:</strong> Unlike a true circle—which curves smoothly away from corners—an iOS squircle holds straighter edge tangents longer before curving. Rectangular badges inside a squircle need slightly more corner margin than circular marks of identical height.</li>
+          </ul>
+
+          <p>Using the interactive simulator above, try switching from the symmetrical <em>Stack Layers</em> motif to the diagonal <em>Launch Rocket</em> motif and dragging it <code>+4</code> to <code>+6</code> units toward the center of the circular mask—you can calibrate exact optical offsets visually across every OS mask in seconds.</p>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Foreground Glyph Geometry</th>
+                  <th scope="col">Max Safe Width (Android 66dp / PWA 80%)</th>
+                  <th scope="col">Recommended Optical Nudge</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Symmetrical Square / Rounded Box</strong></td>
+                  <td><code>54%</code> Android / <code>68%</code> PWA</td>
+                  <td><code>dx: 0%, dy: 0%</code> (corners approach arc early)</td>
+                </tr>
+                <tr>
+                  <td><strong>Circular Badge / Ring Emblem</strong></td>
+                  <td><code>60%</code> Android / <code>76%</code> PWA</td>
+                  <td><code>dx: 0%, dy: 0%</code> (concentric with safe circle)</td>
+                </tr>
+                <tr>
+                  <td><strong>Play Triangle / Right Arrow</strong></td>
+                  <td><code>56%</code> Android / <code>72%</code> PWA</td>
+                  <td><code>dx: +3% to +5%, dy: 0%</code> (shifts mass right)</td>
+                </tr>
+                <tr>
+                  <td><strong>Pointed Shield / Water Drop</strong></td>
+                  <td><code>58%</code> Android / <code>74%</code> PWA</td>
+                  <td><code>dx: 0%, dy: -2%</code> (lifts wide top shoulders)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="section-export-pipeline">
+          <h2>8. Vector-to-Raster Export Pipeline: Generating Crisp PNGs &amp; Android VectorDrawables from SVG</h2>
+          <p><strong>Short Answer:</strong> Maintain one canonical SVG icon template per platform layer, then automate deterministic PNG rasterization via Sharp, Inkscape CLI, or browser Canvas (with crisp integer scaling) rather than exporting 20 manual files by hand on every brand update.</p>
+
+          <p>Hand-exporting <code>192px</code>, <code>512px</code>, <code>1024px</code>, and five Android DPI buckets every time a designer tweaks a stroke weight invites stale icon versions across iOS, Android, and Web. Treating a clean SVG as your master template lets build scripts emit every raster deliverable deterministically in milliseconds.</p>
+
+          <h3>Automated Rasterization Script &amp; VectorDrawable Conversion</h3>
+          <p>For Node.js build pipelines, <code>sharp</code> (powered by <code>libvips</code> + <code>librsvg</code>) renders crisp anti-aliased PNGs directly from SVG buffers at <code>300+ DPI</code> equivalent precision. Remember to pass <code>.flatten({ background: '#0F172A' })</code> when generating opaque iOS Light and PWA Maskable icons so Sharp strips the PNG alpha channel cleanly—eliminating App Store alpha rejections by construction. If you prefer browser-based conversion or Canvas rendering, follow our <a href="/articles/convert-svg-to-png-javascript-guide/">SVG to PNG JavaScript guide</a>, or explore <a href="/Glossary/icon-file-formats-glossary/">Icon File Formats Glossary</a> to compare PNG, SVG, ICO, and ICNS container specs.</p>
+
+          <pre><code>// build-app-icons.mjs — Deterministic PNG export from SVG masters using Sharp
+import sharp from 'sharp';
+import fs from 'node:fs/promises';
+
+const svgMaster = await fs.readFile('assets/brand-master.svg');
+
+// 1. iOS 1024x1024 Light (Explicitly flattened — ZERO alpha channel)
+await sharp(svgMaster, { density: 400 })
+  .resize(1024, 1024)
+  .flatten({ background: '#0F172A' })
+  .png({ compressionLevel: 9 })
+  .toFile('ios/AppIcon-Light-1024.png');
+
+// 2. PWA Maskable 512x512 &amp; 192x192 (Opaque full-bleed)
+for (const size of [192, 512]) {
+  await sharp(svgMaster, { density: 400 })
+    .resize(size, size)
+    .flatten({ background: '#0F172A' })
+    .png({ compressionLevel: 9 })
+    .toFile(`public/icons/icon-maskable-${size}.png`);
+}</code></pre>
+
+          <p>Need a clean geometric emblem before building your app icon layers? Browse 134,701 MIT, Apache 2.0, ISC, and CC0 vector symbols across 28 libraries on <a href="/">IconStash</a>—where 94.5% of indexed glyphs require zero commercial attribution and export straight to clean SVG or PNG up to 512px.</p>
+
+          <h3>Converting SVG Masters to Android VectorDrawable XML Safely</h3>
+          <p>When converting an SVG foreground or monochrome layer into an Android <code>VectorDrawable</code> XML (via Android Studio's Vector Asset wizard or <code>svg2vectordrawable</code>), keep three constraints in mind. First, Android's XML parser does not support CSS <code>&lt;style&gt;</code> blocks, <code>stroke-dasharray</code> patterns, or SVG filter primitives like <code>&lt;feGaussianBlur&gt;</code>—flatten all styles inline onto paths before importing. Second, set <code>android:width="108dp"</code>, <code>android:height="108dp"</code>, <code>android:viewportWidth="108"</code>, and <code>android:viewportHeight="108"</code> so your <code>pathData</code> coordinates align 1:1 with the adaptive grid's <code>66dp</code> safe circle. Third, verify monochrome layers use a single solid tintable fill color without opacity gradients so Material You dynamic color inversion stays sharp in both dark and light Android system palettes.</p>
+        </section>
+
+        <section id="section-rejection-mistakes">
+          <h2>9. Common App Store, Play Console &amp; PWA Manifest Rejection Mistakes</h2>
+          <p><strong>Short Answer:</strong> The top five launch-day icon blockers are transparent iOS Light icons, baked-in rounded corners on iOS/Android masters, oversized glyphs exceeding Android's <code>66dp</code> circle, combined <code>"any maskable"</code> PWA purposes, and relative manifest paths broken under sub-route scopes.</p>
+
+          <p>Run through this pre-submission audit table before uploading binaries to App Store Connect, Google Play Console, or deploying a PWA release:</p>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Mistake</th>
+                  <th scope="col">Platform Impact</th>
+                  <th scope="col">Exact Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Alpha channel in iOS 1024×1024 Light PNG</strong></td>
+                  <td>App Store Connect error <code>ITMS-90717</code></td>
+                  <td>Flatten onto solid RGB background; verify zero alpha channel</td>
+                </tr>
+                <tr>
+                  <td><strong>Pre-rounded corners on iOS or Play Store icon</strong></td>
+                  <td>Black corner artifacts or double-clipped corners</td>
+                  <td>Export square edge-to-edge bleed; let OS apply masks</td>
+                </tr>
+                <tr>
+                  <td><strong>Android foreground fills 90% of 108dp canvas</strong></td>
+                  <td>Logo edges sliced off on Pixel circles and teardrops</td>
+                  <td>Scale core foreground artwork inside central <code>66×66 dp</code> circle</td>
+                </tr>
+                <tr>
+                  <td><strong>Combined <code>"purpose": "any maskable"</code></strong></td>
+                  <td>Lighthouse warning + tiny boxed desktop icon</td>
+                  <td>Separate transparent <code>"any"</code> and full-bleed <code>"maskable"</code> files</td>
+                </tr>
+                <tr>
+                  <td><strong>Missing Android <code>&lt;monochrome&gt;</code> layer</strong></td>
+                  <td>Icon breaks Material You themed home screens</td>
+                  <td>Add single-color VectorDrawable inside <code>ic_launcher.xml</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Confusing favicons with app icons</strong></td>
+                  <td>Blurry 32px tab icons or missing 180px iOS bookmark</td>
+                  <td>Keep browser favicons separate per our <a href="/articles/favicon-complete-guide-2026/">Favicon Guide</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Pre-Release QA Verification Across DevTools, Xcode &amp; Android Studio</h3>
+          <p>Before submitting a release build or deploying a PWA manifest update, verify every layer directly inside native tooling rather than trusting static artboards. In Chrome DevTools, open <strong>Application → Manifest</strong> and toggle <em>Show only the minimum safe area for maskable icons</em> to verify zero logo clipping inside the 80% inner circle. Inside Xcode, preview your <code>AppIcon</code> set across Light, Dark, and Tinted appearance modes in the Asset Catalog editor to catch low-contrast dark-mode silhouettes. Finally, inside Android Studio's Resource Manager or a Pixel emulator with Material You themed icons enabled, inspect your adaptive icon across Circle, Squircle, and Teardrop OEM masks alongside wallpaper color extraction so your monochrome vector never disappears against light or pastel home screens.</p>
+
+          <div class="takeaway-box">
+            <h3>2026 Cross-Platform App Icon Launch Checklist</h3>
+            <ul>
+              <li><strong>iOS:</strong> Supply 1024×1024 opaque Light PNG + Dark &amp; Tinted transparent foreground PNGs in <code>AppIcon.appiconset</code>.</li>
+              <li><strong>Android:</strong> Supply <code>108×108 dp</code> background, foreground (inside <code>66dp</code> safe zone), and <code>&lt;monochrome&gt;</code> VectorDrawable + 512×512 Play listing icon.</li>
+              <li><strong>PWA:</strong> Supply both <code>192×192</code> and <code>512×512</code> PNGs, splitting <code>"purpose": "any"</code> from <code>"purpose": "maskable"</code> (<code>80%</code> safe circle).</li>
+              <li><strong>Verification:</strong> Inspect optical centering in our safe-zone simulator and verify MIME/HTTP <code>200 OK</code> responses on all manifest URLs.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="section-faq" class="faq-section">
+          <h2>10. Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What app icon sizes are required for iOS in Xcode in 2026?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Modern Xcode Asset Catalogs use Single Size mode requiring a single <code>1024×1024px</code> opaque PNG (without transparency or rounded corners) for Light, Dark, and Tinted variants. Apple automatically downscales <code>1024×1024</code> to 180px, 167px, 152px, 120px, and Settings sizes unless custom per-size overrides are supplied.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What are the exact dimensions and safe zone for an Android adaptive icon?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Android adaptive icons use a <code>108×108 dp</code> master canvas (<code>432×432 px</code> at <code>xxxhdpi</code>) split into opaque background and transparent foreground layers. The central <code>66×66 dp</code> circle (61.1% of canvas width) is the guaranteed safe zone never clipped by OEM launcher masks, with <code>72×72 dp</code> as the legacy keyline.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What PWA icon sizes are mandatory for Chrome and Lighthouse installability?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Every installable Progressive Web App requires at least a <code>192×192px</code> and a <code>512×512px</code> PNG icon declared inside <code>manifest.json</code>. To pass the Lighthouse <code>maskable-icon</code> audit without clipping or white borders, declare separate entries for <code>purpose: "any"</code> and <code>purpose: "maskable"</code>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How large is the safe zone for a PWA maskable icon?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Per the W3C Web App Manifest specification, the maskable icon safe zone is a centered circle with a diameter equal to 80% of the icon width (radius = 40% of width). Keep all critical logo artwork inside that central 80% circle and extend solid background color to 100%.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Why does App Store Connect reject iOS app icons with an alpha channel?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Apple requires the standard iOS App Store icon (Light appearance) to be fully opaque RGB without an alpha channel or transparent corners so iOS can apply its continuous squircle mask cleanly without dark artifacts. Only Dark and Tinted layered variants support transparent foreground cutouts.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Why should you never combine 'any maskable' in a single PWA manifest icon entry?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Setting <code>"purpose": "any maskable"</code> forces browsers to reuse a full-bleed square maskable asset inside unmasked contexts like desktop browser tabs and macOS docks, making the logo look shrunk or boxed-in. Separating distinct <code>"any"</code> and <code>"maskable"</code> PNG files keeps both surfaces crisp.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How do Android 13+ monochrome themed icons work?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Android 13 and newer let launchers tint app icons to match Material You wallpaper palettes when <code>res/mipmap-anydpi-v26/ic_launcher.xml</code> declares a <code>&lt;monochrome&gt;</code> layer. Supply a single-color VectorDrawable XML inside the same <code>66×66 dp</code> safe zone with zero background fill.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Can I use a single SVG file for iOS, Android, and PWA app icons?</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="faq-answer">
+              Keep a clean master SVG as your single source of truth, then compile platform deliverables from it: export opaque <code>1024×1024</code> PNGs for Xcode, Android VectorDrawable XML or <code>xxxhdpi</code> PNG layers for Google Play, and <code>192px/512px</code> PNGs alongside an SVG browser favicon for your web manifest.
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">Table of Contents</div>
+          <nav class="toc-nav">
+            <a href="#section-universal-matrix">1. Universal Sizing Matrix</a>
+            <a href="#section-ios-app-icons">2. iOS 1024px &amp; Dark/Tinted</a>
+            <a href="#section-android-adaptive">3. Android 108dp &amp; Monochrome</a>
+            <a href="#section-architecture-diagram">4. Figure 2: Safe-Zone Workflow</a>
+            <a href="#section-interactive-simulator">5. Interactive Safe-Zone Studio</a>
+            <a href="#section-pwa-maskable">6. PWA 192/512 &amp; Maskable</a>
+            <a href="#section-optical-centering">7. Optical Centering Rules</a>
+            <a href="#section-export-pipeline">8. SVG-to-PNG Build Pipeline</a>
+            <a href="#section-rejection-mistakes">9. Store Rejection Fixes</a>
+            <a href="#section-faq">10. Frequently Asked Questions</a>
+          </nav>
+        </div>
+
+        <div class="cta-sidebar-box">
+          <div class="cta-title">Find Your Master App Icon Glyph</div>
+          <p>Browse 134,701 open-source SVG symbols across 28 libraries and export crisp PNGs up to 512px or clean SVG masters free.</p>
+          <a href="/" class="header-cta" style="display:inline-block; text-align:center;">Browse Icons Free</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; text-align: left; margin-bottom: 32px;">
+      <div style="flex: 1 1 260px;">
+        <div style="font-weight: 800; font-size: 16px; color: #FFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1DD2D" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          IconStash
+        </div>
+        <p style="font-size: 13.5px; color: #8A8A8A; line-height: 1.6;">Open-source SVG icon search engine and developer graphics engineering resource covering 28 libraries and 134,701 vector icons.</p>
+      </div>
+      <div>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #A0A0A0; margin-bottom: 12px;">Navigation</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13.5px;">
+          <a href="/articles/">Articles &amp; Guides</a>
+          <a href="/stats/">Icon Statistics</a>
+          <a href="/about/">About IconStash</a>
+          <a href="/privacy/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    <p>&copy; 2026 IconStash.io. Published by Great Software Company. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('iconstash-theme') || localStorage.getItem('iconvault-theme') || localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          localStorage.setItem('iconstash-theme', savedTheme);
+          localStorage.setItem('iconvault-theme', savedTheme);
+          localStorage.setItem('theme', savedTheme);
+        }
+      } catch (_) {}
+
+      const themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+          const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', newTheme);
+          try {
+            localStorage.setItem('iconstash-theme', newTheme);
+            localStorage.setItem('iconvault-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+          } catch (_) {}
+        });
+      }
+
+      const platformSelect = document.getElementById('ai-platform-select');
+      const motifSelect = document.getElementById('ai-motif-select');
+      const scaleSlider = document.getElementById('ai-scale-slider');
+      const scaleVal = document.getElementById('ai-scale-val');
+      const bgSelect = document.getElementById('ai-bg-select');
+      const appNameInput = document.getElementById('ai-appname-input');
+      const safezoneToggle = document.getElementById('ai-safezone-toggle');
+      const liveSvg = document.getElementById('ai-live-canvas');
+
+      const statAndroid = document.getElementById('ai-stat-android');
+      const statPwa = document.getElementById('ai-stat-pwa');
+      const statIos = document.getElementById('ai-stat-ios');
+      const statOffset = document.getElementById('ai-stat-offset');
+      const statLighthouse = document.getElementById('ai-stat-lighthouse');
+
+      const resetPosBtn = document.getElementById('ai-reset-pos-btn');
+      const copyAndroidBtn = document.getElementById('ai-copy-android-btn');
+      const copyXcodeBtn = document.getElementById('ai-copy-xcode-btn');
+      const copyManifestBtn = document.getElementById('ai-copy-manifest-btn');
+
+      const BG_THEMES = {
+        obsidian: { bg: '#0F172A', fg: '#C1DD2D', label: 'Obsidian' },
+        lime: { bg: '#C1DD2D', fg: '#0A0A0A', label: 'Electric Lime' },
+        indigo: { bg: '#312E81', fg: '#F8FAFC', label: 'Deep Indigo' },
+        light: { bg: '#F8FAFC', fg: '#0F172A', label: 'Pure Light' }
+      };
+
+      let offsetX = 0;
+      let offsetY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function motifMarkup(kind, fgColor) {
+        if (kind === 'rocket') {
+          return `<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="${fgColor}" fill-opacity="0.25" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="none" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" fill="none" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+        }
+        if (kind === 'bolt') {
+          return `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="${fgColor}" fill-opacity="0.18" stroke="${fgColor}" stroke-width="2" stroke-linejoin="round" />
+                  <polygon points="13 7 8.5 13 12 13 11 17.5 15.5 11.5 12 11.5 13 7" fill="${fgColor}" stroke="${fgColor}" stroke-width="1.2" stroke-linejoin="round" />`;
+        }
+        if (kind === 'terminal') {
+          return `<rect x="3" y="4" width="18" height="16" rx="3" fill="${fgColor}" fill-opacity="0.14" stroke="${fgColor}" stroke-width="2" />
+                  <polyline points="7 15 10.5 11.5 7 8" fill="none" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <line x1="12" y1="15" x2="17" y2="15" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" />`;
+        }
+        return `<polygon points="12 2 2 7 12 12 22 7 12 2" fill="${fgColor}" fill-opacity="0.22" stroke="${fgColor}" stroke-width="2" stroke-linejoin="round" />
+                <polyline points="2 17 12 22 22 17" fill="none" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="2 12 12 17 22 12" fill="none" stroke="${fgColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />`;
+      }
+
+      function maskPathForPlatform(platform, x, y, size) {
+        const cx = x + size / 2;
+        const cy = y + size / 2;
+        const r = size / 2;
+        if (platform === 'android-circle' || platform === 'pwa-maskable') {
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" />`;
+        }
+        if (platform === 'android-squircle' || platform === 'android-monochrome') {
+          return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${(size * 0.33).toFixed(1)}" />`;
+        }
+        if (platform === 'android-teardrop') {
+          return `<path d="M${cx} ${y} H${x + size - r * 0.25} Q${x + size} ${y} ${x + size} ${y + r * 0.25} V${cy} A${r} ${r} 0 1 1 ${cx} ${y} Z" />`;
+        }
+        // iOS superellipse approximation
+        return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${(size * 0.225).toFixed(1)}" />`;
+      }
+
+      function renderSimulator() {
+        const platform = platformSelect.value || 'pwa-maskable';
+        const motif = motifSelect.value || 'layers';
+        const scalePct = parseInt(scaleSlider.value, 10) || 60;
+        const bgKey = bgSelect.value || 'obsidian';
+        const showRings = Boolean(safezoneToggle.checked);
+        const theme = BG_THEMES[bgKey] || BG_THEMES.obsidian;
+
+        scaleVal.textContent = scalePct + '%';
+
+        let renderBg = theme.bg;
+        let renderFg = theme.fg;
+        let platformLabel = 'PWA Maskable (512×512)';
+        if (platform === 'android-circle') platformLabel = 'Android Adaptive — Circle';
+        else if (platform === 'android-squircle') platformLabel = 'Android Adaptive — Squircle';
+        else if (platform === 'android-teardrop') platformLabel = 'Android Adaptive — Teardrop';
+        else if (platform === 'android-monochrome') {
+          platformLabel = 'Android 13+ Monochrome';
+          renderBg = '#1E293B';
+          renderFg = '#A7F3D0';
+        } else if (platform === 'ios-light') {
+          platformLabel = 'iOS 1024×1024 Opaque';
+        } else if (platform === 'ios-dark') {
+          platformLabel = 'iOS Dark / Tinted Layer';
+          renderBg = '#141414';
+          renderFg = '#C1DD2D';
+        }
+
+        const boxSize = 240;
+        const leftX = 76;
+        const leftY = 98;
+        const glyphBox = boxSize * (scalePct / 100);
+        const glyphScale = glyphBox / 24;
+        const gx = leftX + (boxSize - glyphBox) / 2 + offsetX;
+        const gy = leftY + (boxSize - glyphBox) / 2 + offsetY;
+
+        const rightSize = 180;
+        const rightX = 486;
+        const rightY = 128;
+        const rightGlyphBox = rightSize * (scalePct / 100);
+        const rightGlyphScale = rightGlyphBox / 24;
+        const rgx = rightX + (rightSize - rightGlyphBox) / 2 + offsetX * (rightSize / boxSize);
+        const rgy = rightY + (rightSize - rightGlyphBox) / 2 + offsetY * (rightSize / boxSize);
+
+        const androidLimit = 61.1;
+        const pwaLimit = 80.0;
+        const offsetDist = Math.sqrt(offsetX * offsetX + offsetY * offsetY);
+        const effectiveRadiusPct = scalePct + (offsetDist / (boxSize / 2)) * 100;
+
+        const androidPass = effectiveRadiusPct <= androidLimit + 0.5;
+        const pwaPass = effectiveRadiusPct <= pwaLimit;
+
+        const safeRingsMarkup = showRings
+          ? `<circle cx="${leftX + boxSize / 2}" cy="${leftY + boxSize / 2}" r="${(boxSize * 0.4).toFixed(1)}" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="5,4" />
+             <circle cx="${leftX + boxSize / 2}" cy="${leftY + boxSize / 2}" r="${(boxSize * 0.3055).toFixed(1)}" fill="none" stroke="${androidPass ? '#C1DD2D' : '#F87171'}" stroke-width="1.8" stroke-dasharray="4,3" />
+             <text x="${leftX + boxSize / 2}" y="${leftY + boxSize + 24}" fill="#38BDF8" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Blue: 80% PWA | ${androidPass ? 'Lime' : 'Red'}: 66dp Android</text>`
+          : `<text x="${leftX + boxSize / 2}" y="${leftY + boxSize + 24}" fill="#8A8A8A" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">108dp / 512px Master Canvas</text>`;
+
+        liveSvg.innerHTML = `
+          <defs>
+            <clipPath id="ai-master-clip">
+              <rect x="${leftX}" y="${leftY}" width="${boxSize}" height="${boxSize}" rx="4" />
+            </clipPath>
+            <clipPath id="ai-launcher-clip">
+              ${maskPathForPlatform(platform, rightX, rightY, rightSize)}
+            </clipPath>
+          </defs>
+          <rect width="760" height="440" rx="8" fill="#0D0D0D" />
+          <text x="196" y="66" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="14" font-weight="700" text-anchor="middle">1. Master Artwork &amp; Bleed Grid</text>
+          <text x="576" y="66" fill="#FFFFFF" font-family="'Inter', sans-serif" font-size="14" font-weight="700" text-anchor="middle">2. ${platformLabel}</text>
+
+          <g clip-path="url(#ai-master-clip)">
+            <rect x="${leftX}" y="${leftY}" width="${boxSize}" height="${boxSize}" fill="${renderBg}" />
+            <g transform="translate(${gx.toFixed(1)}, ${gy.toFixed(1)}) scale(${glyphScale.toFixed(3)})">
+              ${motifMarkup(motif, renderFg)}
+            </g>
+          </g>
+          <rect x="${leftX}" y="${leftY}" width="${boxSize}" height="${boxSize}" fill="none" stroke="#333333" stroke-width="1" />
+          ${safeRingsMarkup}
+
+          <rect x="424" y="92" width="304" height="252" rx="18" fill="#141414" stroke="#262626" />
+          <g clip-path="url(#ai-launcher-clip)">
+            <rect x="${rightX}" y="${rightY}" width="${rightSize}" height="${rightSize}" fill="${renderBg}" />
+            <g transform="translate(${rgx.toFixed(1)}, ${rgy.toFixed(1)}) scale(${rightGlyphScale.toFixed(3)})">
+              ${motifMarkup(motif, renderFg)}
+            </g>
+          </g>
+          <text x="576" y="330" fill="#CCCCCC" font-family="'Inter', sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">${(appNameInput.value || 'IconStash App').replace(/[<>&"']/g, '')}</text>
+          <text x="380" y="420" fill="#8A8A8A" font-family="'JetBrains Mono', monospace" font-size="11" text-anchor="middle">Drag Master Glyph or Press Arrow Keys to Test Optical Centering</text>
+        `;
+
+        statAndroid.textContent = androidPass ? `PASS (${scalePct}% <= 61.1%)` : `CLIPPING RISK (${effectiveRadiusPct.toFixed(0)}%)`;
+        statAndroid.className = androidPass ? 'stat-val highlight' : 'stat-val danger';
+
+        statPwa.textContent = pwaPass ? `PASS (${(100 - scalePct) / 2}% Margin)` : `CLIPPING RISK (${effectiveRadiusPct.toFixed(0)}%)`;
+        statPwa.className = pwaPass ? 'stat-val highlight' : 'stat-val danger';
+
+        statIos.textContent = platform === 'ios-dark' ? 'Dark/Tinted Alpha' : 'Opaque Verified';
+        statOffset.textContent = `dx: ${Math.round(offsetX)}, dy: ${Math.round(offsetY)}`;
+        statLighthouse.textContent = pwaPass ? 'any + maskable Valid' : 'Shrink Glyph <= 80%';
+        statLighthouse.className = pwaPass ? 'stat-val highlight' : 'stat-val danger';
+      }
+
+      [platformSelect, motifSelect, bgSelect, safezoneToggle].forEach(el => {
+        el.addEventListener('change', renderSimulator);
+      });
+      scaleSlider.addEventListener('input', renderSimulator);
+      appNameInput.addEventListener('input', renderSimulator);
+
+      liveSvg.addEventListener('pointerdown', e => {
+        isDragging = true;
+        lastX = e.clientX || 0;
+        lastY = e.clientY || 0;
+        if (liveSvg.setPointerCapture && e.pointerId !== undefined) {
+          try { liveSvg.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      liveSvg.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = (e.clientX || 0) - lastX;
+        const dy = (e.clientY || 0) - lastY;
+        lastX = e.clientX || 0;
+        lastY = e.clientY || 0;
+        offsetX = Math.max(-40, Math.min(40, offsetX + dx));
+        offsetY = Math.max(-40, Math.min(40, offsetY + dy));
+        renderSimulator();
+      });
+
+      function stopDrag(e) {
+        isDragging = false;
+        if (liveSvg.releasePointerCapture && e && e.pointerId !== undefined) {
+          try { liveSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      }
+      liveSvg.addEventListener('pointerup', stopDrag);
+      liveSvg.addEventListener('pointercancel', stopDrag);
+
+      liveSvg.addEventListener('keydown', e => {
+        const step = 2;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); offsetX = Math.max(-40, offsetX - step); renderSimulator(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); offsetX = Math.min(40, offsetX + step); renderSimulator(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); offsetY = Math.max(-40, offsetY - step); renderSimulator(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); offsetY = Math.min(40, offsetY + step); renderSimulator(); }
+        else if (e.key === 'Home') { e.preventDefault(); offsetX = 0; offsetY = 0; renderSimulator(); }
+      });
+
+      resetPosBtn.addEventListener('click', () => {
+        offsetX = 0;
+        offsetY = 0;
+        scaleSlider.value = '60';
+        renderSimulator();
+      });
+
+      function copyText(text, btn, defaultHtml) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied to Clipboard!';
+            setTimeout(() => { btn.innerHTML = defaultHtml; }, 2000);
+          }).catch(() => fallbackCopy(text, btn, defaultHtml));
+        } else {
+          fallbackCopy(text, btn, defaultHtml);
+        }
+      }
+
+      function fallbackCopy(text, btn, defaultHtml) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'Copied to Clipboard!';
+          setTimeout(() => { btn.innerHTML = defaultHtml; }, 2000);
+        } catch (e) {
+          alert('Copy failed: ' + e.message);
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyManifestBtn.addEventListener('click', () => {
+        const appName = (appNameInput.value || 'IconStash App').trim();
+        const theme = BG_THEMES[bgSelect.value] || BG_THEMES.obsidian;
+        const manifest = JSON.stringify({
+          name: appName,
+          short_name: appName.slice(0, 12),
+          start_url: '/',
+          display: 'standalone',
+          background_color: theme.bg,
+          theme_color: theme.bg,
+          icons: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          ]
+        }, null, 2);
+        copyText(manifest, copyManifestBtn, '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> <span>Copy manifest.json</span>');
+      });
+
+      copyAndroidBtn.addEventListener('click', () => {
+        const xml = `<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n  <background android:drawable="@color/ic_launcher_background" />\n  <foreground android:drawable="@drawable/ic_launcher_foreground" />\n  <monochrome android:drawable="@drawable/ic_launcher_monochrome" />\n</adaptive-icon>`;
+        copyText(xml, copyAndroidBtn, 'Copy Android XML');
+      });
+
+      copyXcodeBtn.addEventListener('click', () => {
+        const json = JSON.stringify({
+          images: [
+            { filename: 'AppIcon-Light-1024.png', idiom: 'universal', platform: 'ios', size: '1024x1024' },
+            { appearances: [{ appearance: 'luminosity', value: 'dark' }], filename: 'AppIcon-Dark-1024.png', idiom: 'universal', platform: 'ios', size: '1024x1024' },
+            { appearances: [{ appearance: 'luminosity', value: 'tinted' }], filename: 'AppIcon-Tinted-1024.png', idiom: 'universal', platform: 'ios', size: '1024x1024' }
+          ],
+          info: { author: 'xcode', version: 1 }
+        }, null, 2);
+        copyText(json, copyXcodeBtn, 'Copy Xcode Contents.json');
+      });
+
+      renderSimulator();
+    })();
+  </script>
+</body>
+</html>
