@@ -8,6 +8,12 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Never serve IconStash website pages on mail.iconstash.io:
+  # redirect mail.iconstash.io visitors (except /webmail/) to https://iconstash.io/contact/ (301).
+  RewriteCond %{HTTP_HOST} ^mail\.iconstash\.io$ [NC]
+  RewriteCond %{REQUEST_URI} !^/webmail(?:/|$) [NC]
+  RewriteRule ^ https://iconstash.io/contact/ [L,R=301]
+
   # Redirect www.iconstash.io -> https://iconstash.io (301 Permanent)
   RewriteCond %{HTTP_HOST} ^www\.iconstash\.io$ [NC]
   RewriteRule ^(.*)$ https://iconstash.io/$1 [L,R=301]
