@@ -400,6 +400,17 @@
       bulkCollect: $("bulk-collect"),
       bulkClear: $("bulk-clear"),
       bulkColor: $("bulk-color"),
+      bulkFormatBtn: $("bulk-format-btn"),
+      bulkFormatPopover: $("bulk-format-popover"),
+      bulkFormatReset: $("bulk-format-reset"),
+      bulkFormatPreset: $("bulk-format-preset"),
+      bulkFormatCustomGrid: $("bulk-format-custom-grid"),
+      bulkNormSize: $("bulk-norm-size"),
+      bulkNormStroke: $("bulk-norm-stroke"),
+      bulkNormCap: $("bulk-norm-cap"),
+      bulkNormColorWrap: $("bulk-norm-color-wrap"),
+      bulkNormCurrentColor: $("bulk-norm-currentcolor"),
+      bulkFormatNote: $("bulk-format-note"),
       sitemap: $("sitemap-download"),
       custColorHex: $("cust-color-hex"),
       custColorBtn: $("cust-color-btn"),
@@ -4914,20 +4925,111 @@
         if (!state.prerender.active) updateVirtualScroll(true);
       });
     });
+    const bulkNorm = {
+      preset: "original",
+      size: 24,
+      strokeWidth: 2,
+      linecap: "round",
+      linejoin: "round",
+      useCurrentColor: true
+    };
+    const updateBulkNormUi = () => {
+      const presets = iconTools().BULK_FORMAT_PRESETS || {};
+      const activePreset = presets[bulkNorm.preset];
+      const label = bulkNorm.preset === "original"
+        ? "Original"
+        : `${activePreset ? activePreset.label : "Custom"} · ${bulkNorm.size}px / ${bulkNorm.strokeWidth}`;
+      if (els.bulkFormatBtn) {
+        els.bulkFormatBtn.textContent = `Format: ${label} ▾`;
+        els.bulkFormatBtn.classList.toggle("active", bulkNorm.preset !== "original");
+      }
+      const isCustom = bulkNorm.preset !== "original";
+      els.bulkFormatCustomGrid?.classList.toggle("hidden", !isCustom);
+      els.bulkNormColorWrap?.classList.toggle("hidden", !isCustom);
+      els.bulkFormatReset?.classList.toggle("hidden", !isCustom);
+      if (els.bulkNormSize) els.bulkNormSize.value = String(bulkNorm.size);
+      if (els.bulkNormStroke) els.bulkNormStroke.value = String(bulkNorm.strokeWidth);
+      if (els.bulkNormCap) els.bulkNormCap.value = bulkNorm.linecap;
+      if (els.bulkNormCurrentColor) els.bulkNormCurrentColor.checked = bulkNorm.useCurrentColor;
+      if (els.bulkFormatNote) {
+        els.bulkFormatNote.textContent = isCustom
+          ? `Stroke icons export as ${bulkNorm.size}×${bulkNorm.size}, ${bulkNorm.strokeWidth}px ${bulkNorm.linecap} · Solid icons scale to ${bulkNorm.size}×${bulkNorm.size}.`
+          : "Keeping each icon's original library viewBox and stroke.";
+      }
+    };
+    els.bulkFormatBtn?.addEventListener("click", () => {
+      const open = els.bulkFormatPopover?.classList.toggle("hidden") === false;
+      els.bulkFormatBtn?.setAttribute("aria-expanded", String(open));
+      updateBulkNormUi();
+    });
+    els.bulkFormatReset?.addEventListener("click", () => {
+      Object.assign(bulkNorm, { preset: "original", size: 24, strokeWidth: 2, linecap: "round", linejoin: "round", useCurrentColor: true });
+      if (els.bulkFormatPreset) els.bulkFormatPreset.value = "original";
+      updateBulkNormUi();
+    });
+    els.bulkFormatPreset?.addEventListener("change", () => {
+      const val = els.bulkFormatPreset.value;
+      const preset = (iconTools().BULK_FORMAT_PRESETS || {})[val];
+      bulkNorm.preset = val;
+      if (preset) {
+        bulkNorm.size = preset.size;
+        bulkNorm.strokeWidth = preset.strokeWidth;
+        bulkNorm.linecap = preset.linecap;
+        bulkNorm.linejoin = preset.linejoin;
+      }
+      updateBulkNormUi();
+    });
+    els.bulkNormSize?.addEventListener("input", () => {
+      const n = Number(els.bulkNormSize.value);
+      if (Number.isFinite(n)) {
+        bulkNorm.preset = "custom";
+        bulkNorm.size = Math.min(512, Math.max(8, Math.round(n)));
+        if (els.bulkFormatPreset) els.bulkFormatPreset.value = "custom";
+        updateBulkNormUi();
+      }
+    });
+    els.bulkNormStroke?.addEventListener("input", () => {
+      const n = Number(els.bulkNormStroke.value);
+      if (Number.isFinite(n)) {
+        bulkNorm.preset = "custom";
+        bulkNorm.strokeWidth = Math.min(64, Math.max(0.25, n));
+        if (els.bulkFormatPreset) els.bulkFormatPreset.value = "custom";
+        updateBulkNormUi();
+      }
+    });
+    els.bulkNormCap?.addEventListener("change", () => {
+      bulkNorm.preset = "custom";
+      bulkNorm.linecap = els.bulkNormCap.value;
+      if (els.bulkFormatPreset) els.bulkFormatPreset.value = "custom";
+      updateBulkNormUi();
+    });
+    els.bulkNormCurrentColor?.addEventListener("change", () => {
+      bulkNorm.useCurrentColor = Boolean(els.bulkNormCurrentColor.checked);
+      updateBulkNormUi();
+    });
     els.bulkClear.addEventListener("click", () => {
       state.selectedIcons.clear();
       state.selectMode = false;
       els.selectMode.classList.remove("active");
       els.iconGrid.classList.remove("select-mode-active");
+      els.bulkFormatPopover?.classList.add("hidden");
       updateBulkBar();
       if (!state.prerender.active) updateVirtualScroll(true);
     });
     els.bulkDownload.addEventListener("click", async () => {
       const icons = Array.from(state.selectedIcons).map((id) => state.icons.get(id)).filter(Boolean);
-      await downloadZip(icons);
+      els.bulkFormatPopover?.classList.add("hidden");
+      await downloadZip(icons, {
+        normalize: {
+          ...bulkNorm,
+          color: bulkNorm.useCurrentColor ? "currentColor" : (els.bulkColor?.value || state.detail.color || "currentColor")
+        }
+      });
     });
     els.bulkColor.addEventListener("input", () => {
       state.detail.color = els.bulkColor.value;
+      bulkNorm.useCurrentColor = false;
+      updateBulkNormUi();
       if (!state.prerender.active) updateVirtualScroll(true);
     });
   }

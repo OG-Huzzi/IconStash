@@ -468,6 +468,7 @@
     onFocusPos?.(resultPos);
     if (!icon) return;
     if (collectionsState.selectMode) {
+      explorerState.pinIcon(icon);
       collectionsState.toggleSelect(icon.id);
       return;
     }

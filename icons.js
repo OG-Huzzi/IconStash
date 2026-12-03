@@ -542,6 +542,66 @@
     downloadBlob(blob, `${slugFilePart(icon.librarySlug)}-${slugFilePart(icon.name)}.svg`);
   }
 
+  const BULK_FORMAT_PRESETS = {
+    lucide: { label: "Lucide", size: 24, strokeWidth: 2, linecap: "round", linejoin: "round" },
+    tabler: { label: "Tabler", size: 24, strokeWidth: 2, linecap: "round", linejoin: "round" },
+    heroicons: { label: "Heroicons", size: 24, strokeWidth: 1.5, linecap: "round", linejoin: "round" },
+    iconoir: { label: "Iconoir", size: 24, strokeWidth: 1.5, linecap: "round", linejoin: "round" },
+    feather: { label: "Feather", size: 24, strokeWidth: 2, linecap: "round", linejoin: "round" },
+    bootstrap: { label: "Bootstrap", size: 16, strokeWidth: 1.5, linecap: "round", linejoin: "round" },
+    material: { label: "Material", size: 24, strokeWidth: 2, linecap: "round", linejoin: "round" },
+    fontawesome: { label: "FontAwesome", size: 512, strokeWidth: 32, linecap: "round", linejoin: "round" }
+  };
+
+  function fmtBulkNum(n) {
+    const r = Math.round(n * 10000) / 10000;
+    return Number.isInteger(r) ? String(r) : String(r);
+  }
+
+  function normalizeBulkSvg(icon, opts = {}) {
+    const targetSize = Math.min(512, Math.max(8, Number(opts.size) || 24));
+    const targetStroke = Math.min(64, Math.max(0.25, Number(opts.strokeWidth) || 2));
+    const linecap = opts.linecap || "round";
+    const linejoin = opts.linejoin || "round";
+    const paint = opts.useCurrentColor !== false || !opts.color ? "currentColor" : opts.color;
+    const vb = parseViewBox(icon.viewBox || `0 0 ${icon.width || 24} ${icon.height || 24}`, icon.width || 24, icon.height || 24);
+    const scale = Math.min(targetSize / vb.width, targetSize / vb.height);
+    const tx = (targetSize - vb.width * scale) / 2 - vb.x * scale;
+    const ty = (targetSize - vb.height * scale) / 2 - vb.y * scale;
+    const needsTransform = Math.abs(scale - 1) > 1e-4 || Math.abs(tx) > 1e-4 || Math.abs(ty) > 1e-4;
+
+    const raw = icon.svgPath || icon.svgContent || "";
+    const filled = Boolean(icon.isFilled) || FILL_STYLES.has(String(icon.style || "").toLowerCase()) || (icon.strokeWidth === 0 && !/\sstroke="(?!none\b)/i.test(raw)) || (/\sfill="currentColor"/i.test(raw) && !/\sstroke="(?!none\b)/i.test(raw));
+    let body = normalizeSvgBody(icon);
+    if (paint !== "currentColor") {
+      const escPaint = escapeHtml(paint);
+      body = body.replace(/fill="currentColor"/g, `fill="${escPaint}"`).replace(/stroke="currentColor"/g, `stroke="${escPaint}"`);
+    }
+
+    const targetViewBox = `0 0 ${fmtBulkNum(targetSize)} ${fmtBulkNum(targetSize)}`;
+    const sizeAttr = fmtBulkNum(targetSize);
+    const parts = [];
+    if (Math.abs(tx) > 1e-4 || Math.abs(ty) > 1e-4) parts.push(`translate(${fmtBulkNum(tx)} ${fmtBulkNum(ty)})`);
+    if (Math.abs(scale - 1) > 1e-4) parts.push(`scale(${fmtBulkNum(scale)})`);
+    const transformAttr = parts.join(" ");
+
+    if (filled) {
+      const wrapped = transformAttr ? `<g transform="${transformAttr}">${body}</g>` : body;
+      return `<svg xmlns="${VOID_NS}" viewBox="${targetViewBox}" width="${sizeAttr}" height="${sizeAttr}" role="img" aria-label="${escapeHtml((icon.name || icon.id) + " icon")}" fill="${escapeHtml(paint)}" stroke="none">${wrapped}</svg>`;
+    }
+
+    body = body
+      .replace(/\sstroke-width="[^"]*"/gi, "")
+      .replace(/\sstroke-width='[^']*'/gi, "")
+      .replace(/\sstroke-linecap="[^"]*"/gi, "")
+      .replace(/\sstroke-linecap='[^']*'/gi, "")
+      .replace(/\sstroke-linejoin="[^"]*"/gi, "")
+      .replace(/\sstroke-linejoin='[^']*'/gi, "");
+    const compensatedStroke = targetStroke / scale;
+    const wrapped = transformAttr ? `<g transform="${transformAttr}" stroke-width="${fmtBulkNum(compensatedStroke)}">${body}</g>` : body;
+    return `<svg xmlns="${VOID_NS}" viewBox="${targetViewBox}" width="${sizeAttr}" height="${sizeAttr}" role="img" aria-label="${escapeHtml((icon.name || icon.id) + " icon")}" fill="none" stroke="${escapeHtml(paint)}" stroke-width="${fmtBulkNum(targetStroke)}" stroke-linecap="${linecap}" stroke-linejoin="${linejoin}">${wrapped}</svg>`;
+  }
+
   async function exportZIP(icons, options = {}) {
     if (!icons || !icons.length) return;
     const Zip = await ensureJSZip();
@@ -549,13 +609,15 @@
     const zip = new Zip();
     const folder = zip.folder("IconStash");
     const sizes = options.pngSizes || [];
+    const norm = options.normalize && options.normalize.preset && options.normalize.preset !== "original" ? options.normalize : null;
     for (const icon of capped) {
       const base = `${slugFilePart(icon.librarySlug)}-${slugFilePart(icon.name)}`;
-      const svg = renderSVG(icon, options);
+      const svg = norm ? normalizeBulkSvg(icon, norm) : renderSVG(icon, options);
       folder.file(`${base}.svg`, svg);
       for (const size of sizes) {
         try {
-          const canvas = await svgToCanvas(renderSVG(icon, { ...options, size }), size);
+          const pngSvg = norm ? normalizeBulkSvg(icon, { ...norm, size }) : renderSVG(icon, { ...options, size });
+          const canvas = await svgToCanvas(pngSvg, size);
           const dataUrl = canvas.toDataURL("image/png");
           folder.file(`${base}-${size}.png`, dataUrl.split(",")[1], { base64: true });
         } catch (err) {
@@ -587,6 +649,8 @@
     escapeHtml,
     slugFilePart,
     normalizeSvgBody,
+    normalizeBulkSvg,
+    BULK_FORMAT_PRESETS,
     textureUsesMaterial,
     renderSVG,
     formatCode,

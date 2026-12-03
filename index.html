@@ -892,6 +892,53 @@ curl https://iconstash.io/api/v1/libraries.json</code></pre>
       <div class="bulk-count"><span id="bulk-num">0</span> icons selected</div>
       <div class="bulk-actions">
         <label class="glass-btn bulk-color-label">Set Color <input id="bulk-color" type="color" value="#00c3ff"></label>
+        <div class="bulk-format-wrap">
+          <button type="button" class="glass-btn bulk-format-btn" id="bulk-format-btn" aria-expanded="false" aria-controls="bulk-format-popover">Format: Original &#9662;</button>
+          <div id="bulk-format-popover" class="bulk-format-popover hidden" role="dialog" aria-label="Normalize bulk export format">
+            <div class="bulk-format-header">
+              <strong>Normalize Export Format</strong>
+              <button type="button" class="bulk-format-reset hidden" id="bulk-format-reset">Reset</button>
+            </div>
+            <label class="bulk-format-field" for="bulk-format-preset">
+              <span>Target Library / Style</span>
+              <select id="bulk-format-preset">
+                <option value="original">Original (Keep Mixed Formats)</option>
+                <option value="lucide">Lucide (24×24 · 2px stroke)</option>
+                <option value="tabler">Tabler Icons (24×24 · 2px stroke)</option>
+                <option value="heroicons">Heroicons (24×24 · 1.5px stroke)</option>
+                <option value="iconoir">Iconoir (24×24 · 1.5px stroke)</option>
+                <option value="feather">Feather (24×24 · 2px stroke)</option>
+                <option value="bootstrap">Bootstrap Icons (16×16)</option>
+                <option value="material">Material Design (24×24)</option>
+                <option value="fontawesome">FontAwesome (512×512)</option>
+                <option value="custom">Custom (Width &amp; Stroke)</option>
+              </select>
+            </label>
+            <div class="bulk-format-grid hidden" id="bulk-format-custom-grid">
+              <label class="bulk-format-field" for="bulk-norm-size">
+                <span>Width / Size (px)</span>
+                <input id="bulk-norm-size" type="number" min="8" max="512" step="1" value="24">
+              </label>
+              <label class="bulk-format-field" for="bulk-norm-stroke">
+                <span>Stroke (px)</span>
+                <input id="bulk-norm-stroke" type="number" min="0.25" max="64" step="0.25" value="2">
+              </label>
+              <label class="bulk-format-field" for="bulk-norm-cap">
+                <span>Linecap</span>
+                <select id="bulk-norm-cap">
+                  <option value="round">Round</option>
+                  <option value="butt">Butt</option>
+                  <option value="square">Square</option>
+                </select>
+              </label>
+            </div>
+            <label class="bulk-format-check hidden" id="bulk-norm-color-wrap" for="bulk-norm-currentcolor">
+              <input id="bulk-norm-currentcolor" type="checkbox" checked>
+              <span>Export using <code>currentColor</code></span>
+            </label>
+            <p class="bulk-format-note" id="bulk-format-note">Keeping each icon's original library viewBox and stroke.</p>
+          </div>
+        </div>
         <button class="gradient-btn" id="bulk-download">Download ZIP</button>
         <button class="glass-btn" id="bulk-collect">Add to Collection</button>
         <button class="glass-btn" id="bulk-clear">Clear</button>
